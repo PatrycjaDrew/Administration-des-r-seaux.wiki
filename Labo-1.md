@@ -24,3 +24,71 @@ Puis on télécharge une image Linux/Debian pour pouvoir créer nos VMs.
 
 Ensuite on créer nos 3 VMs : 
     Pour chaque VM après leur création on précise le réseau.
+
+
+## *Propre*
+
+1) Allez sur le Site Web `https://hyp-03.lssystem.be`
+2) S'authentifier avec le user et le mdp fournit (User : stuGID (ex: stu34) et Mdp : Test1234) en faisant attention de choisir le **Realm** `Proxmox VE authentication server`
+
+***screenshot*** *(Ecran de connexion)*
+
+3) Changez le mot de passe en allant sur l'onglet en haut à droite "stu34@pve" --> "Mot de passe".
+4) Puis allez sur "4341 (hyp-stu-341)", cliquez sur l'onglet "console" et cliquez sur "Start now"
+5) Là on lance l'installation de Proxmox en mode GUI : 
+   - Faire attention à choisir le disque de `8Go`
+   - Mettre l'adresse IP de l'hyperviseur (ex: `172.16.0.34/24`)
+   - Mettre la passerelle `172.16.0.1`
+   - Le DNS est `1.1.1.1`
+   - Le FQDN est `hyp-stu-GID.ephec.lab`
+   - Choisir l'interface connectée au bridge `lan` (on peut la trouver dans l'onglet "hardware")
+   - Ignorer l'avertissement d'espace faible
+
+***screenshot*** *(Détailler l'installation de Proxmox)*
+
+6) Se connecter à distance (en RDP) sur une machine dans le LAN du Labo (donc sur le réseau de l'école) avec l'adresse suivante : `193.190.65.82:33893`
+   - On se connecte en RDP (avec l'appli **Bureau à distance** de Windows) en entrant l'adresse IP mentionné à la ligne précédente.
+7) Se connecter au Proxmox qu'on vient d'installer : 
+   - On va sur Firefox et on entre l'adresse IP de notre Hyperviseur Proxmox (qu'on a définis lors de l'installation (donc `172.16.0.34:8006` dans notre cas avec le port par défaut qui est `8006`)
+   - Ensuite on se connecte avec les identifiants et mot de passe qu'on à définis lors de l'installation et on prends le **Realm** `Linux PAM standard authentication`
+
+***screenshot*** *(notre écran de connexion)*
+
+8) Ensuite on créer 2 `Linux Bridge`
+   - On clique sur notre Hypeviseur (ex: hyp-stu-341)
+   - On va dans l'onglet `Network` et on clique sur `Create`--> `Linux Bridge`
+   - On peut tout laisser par défaut (ou définir nous même l'adresse IP de l'Hyperviseur dans ce *Réseau Virtuel* et choisir le port du Réseau (ex: vmbr0))
+   - On clique ensuite sur `Apply Configuration`
+
+9) Ensuite on créer un volume `ZFS` en `RAID 1` : 
+   - *(Détailler comment on a fait)*
+   - 
+
+10) Ensuite on va créer des `VMs` dans notre Proxmox : 
+   - Cliquer sur le bouton `Create VM` en haut à droite : 
+      - Dans la première fenêtre on laisse peut tout laisser par défaut (excepté le *Nom* et le *VM Id* où vous pouvez mettre ce que vous voulez afin de vous y retrouver)
+      - Dans la deuxième fenêtre dans le champs `Image ISO` choisissez l'image que vous avez installé au point 9
+      - Dans la troisième fenêtre `Système` laissez tout par défaut
+      - Dans la quatrième fenêtre choisissez une taille de disque appropriée à allouer à votre VM (Nous avons décidez d'allouer 2.5Gb dans notre cas)
+      - Dans la cinquième et la sixième fenêtre laissez tout par défaut (fenêtre `Processeur` et `Mémoire`)
+      - Dans la septième fenêtre `Réseau` choisissez le port du réseau auquel vous voulez la connecter (ex: `vmbr1` pour la VM1)
+      - Ensuite confirmer à la dernière fenêtre la config
+   - Cliquer sur votre VM créée et aller dans l'onglet `Console` --> `Start now` : 
+      - Ensuite commencez l'installation en suivant la procédure (choisissez les paramètres que vous voulez pour la VM)
+      - Lorsqu'elle est installée démarrez là et connecté vous avec vos identifiants
+      - Ensuite mettez les configs que vous voulez
+
+*NB : 
+Pour la VM3 qui est le `Routeur/Switch` de notre petite infrastructure réseau celle-ci est connectée aux 3 `Linux Bridge` créé.
+Par défaut nos VMs n'ont qu'une carte réseau, pour pouvoir la connecter à plusieurs réseau il faut ajouter des cartes réseau.
+Pour se faire nous faisons comme ça : 
+   - Cliquer sur la VM
+   - Allez dans l'onglet `Matériel`
+   - Cliquez sur le menu `Ajouter` --> `Carte Réseau`
+   - Choisir le `Port` et cliquer sur `Ajouter`
+   - Ensuite allez dans votre VM dans le fichier de Config `/etc/network/interfaces`
+   - Prenez exemple sur notre fichier de config suivant où nous avons 3 carte réseau et donc 3 réseaux auquel notre VM est connectée. On attribue une adresse IP dans chacun des réseaux + les "dns-nameservers" et le nom de domaine.
+
+Ensuite on redémarre le service réseau de la VM pour que nos modifications s'appliquent comme suite : `systemctl restart network`
+Et puis on peut vérifier que notre VM à bien les 3 cartes réseaux **UP** en faisant `ip a` ou bien `ip link show`.
+Et puis on teste les connectivités en faisant des `pings` (ex: `ping 192.168.1.10`, ma VM3 ping alors ma VM1)
