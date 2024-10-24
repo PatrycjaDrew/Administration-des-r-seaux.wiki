@@ -135,7 +135,7 @@ Pour se faire nous avons fait comme ceci :
          
          ``` apt update ```
          
-         > NB : si cela ne fonctionne pas et que vous obtenez une erreur suivez la section [*Troubleshooting Dépôts Debian*](https://github.com/PatrycjaDrew/Administration-des-r-seaux/wiki/Labo-1/_edit#troubleshooting-d%C3%A9p%C3%B4ts-debian-) : 
+         > NB : si cela ne fonctionne pas et que vous obtenez une erreur suivez la section [*Troubleshooting Dépôts Debian*](https://github.com/PatrycjaDrew/Administration-des-r-seaux/wiki/Labo-1#troubleshooting-d%C3%A9p%C3%B4ts-debian-) : 
             
       - Installez les paquets `iptables` :
 
