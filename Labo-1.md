@@ -11,7 +11,7 @@
 
 <img width="686" alt="image" src="https://github.com/user-attachments/assets/2be1389b-0d97-4a2b-ae90-f48f2b451661">
 
-# Procédures du Labo : 
+# Procédure du Labo : 
 
 ## Installation et connexion à notre premier Proxmox : 
 1) Allez sur le Site Web `https://hyp-03.lssystem.be`
@@ -19,7 +19,7 @@
    - User : `stuGID` 
       > Ex: stu34
    - Mot de passe : `Test1234`
-      > Faites attention de choisir le **Realm** `Proxmox VE authentication server`
+      > Faites attention de bien choisir le **Realm** `Proxmox VE authentication server`
 
 <img width="272" alt="image" src="https://github.com/user-attachments/assets/f591f8be-66b5-41c0-b416-f3247312e5a6">
 
@@ -41,8 +41,6 @@
    - Le FQDN est `hyp-stu-GID.ephec.lab`
    - Choisissez l'interface connectée au bridge `lan` (on peut la trouver dans l'onglet `hardware`)
    - Ignorez l'avertissement d'espace faible
-
-***screenshot*** *(Détailler l'installation de Proxmox)*
 
 6) Connectez vous à distance (en RDP via l'application `Bureau à distance` de Windows) sur une machine dans le LAN du Labo (donc sur le réseau de l'école) avec l'adresse IP fournie dans le PDF :
    > Ex: `193.190.65.82:33893`
@@ -66,17 +64,17 @@
 
 ## Création de nos 2 Linux Bridge : 
 1) **Pour créer 2 `Linux Bridge`** : 
-   - On clique sur notre Hypeviseur 
+   - Cliquez sur votre Hypeviseur 
       > Ex: `hyp-stu-341`
-   - On va dans l'onglet `Network` et on clique sur `Create`--> `Linux Bridge`
+   - Allez dans l'onglet `Network` et cliquez sur `Create`--> `Linux Bridge`
 
 <img width="917" alt="image" src="https://github.com/user-attachments/assets/dd7a37a3-1b4c-4a25-8048-a7ba91cbd54a">
 
-   - On peut tout laisser par défaut ou définir nous même l'adresse IP de l'Hyperviseur dans ce *Réseau Virtuel* et choisir le port du Réseau 
+   - Vous pouvez tout laisser par défaut ou définir vous même l'adresse IP de l'Hyperviseur dans ce *Réseau Virtuel* et choisir le port du Réseau 
       > Ex: vmbr0
 <img width="370" alt="image" src="https://github.com/user-attachments/assets/d19e3af3-3380-4e39-b0e0-28ca4970eae8">
 
-   - On clique ensuite sur `Apply Configuration`
+   - Cliquez ensuite sur `Apply Configuration`
 
 <img width="731" alt="image" src="https://github.com/user-attachments/assets/cfd373d8-8715-4e54-9c4c-c803c6ba7322">
 
@@ -98,16 +96,16 @@
 
 <img width="916" alt="image" src="https://github.com/user-attachments/assets/a4a0434c-622e-4a93-b833-3b8a6d5f5c3a">
  
-   - Dans la première fenêtre on peut tout laisser par défaut (excepté le *Nom* et le *VM Id* où vous pouvez mettre ce que vous voulez afin de vous y retrouver) : 
+   - Dans la première fenêtre vous pouvez tout laisser par défaut (excepté le *Nom* et le *VM Id* où vous pouvez mettre ce que vous voulez afin de mieux vous y retrouver) : 
 
 <img width="433" alt="image" src="https://github.com/user-attachments/assets/084ad88f-7af5-4b05-aa4d-3158362f23dc">
 
-   - Dans la deuxième fenêtre dans le champs `Image ISO` choisissez l'image que vous avez installé au point 9 : 
+   - Dans la deuxième fenêtre dans le champs `Image ISO` choisissez l'image que vous avez installé au point 9) : 
 
 <img width="477" alt="image" src="https://github.com/user-attachments/assets/6555ace2-02ba-4cc7-a117-0c1f2ee2221a">
 
    - Dans la troisième fenêtre `Système` laissez tout par défaut
-   - Dans la quatrième fenêtre choisissez une taille de disque appropriée à allouer à votre VM (Nous avons décidez d'allouer 2.5Gb dans notre cas mais nous vous conseillons 4Gb pour éviter d'éventuelle problèmes) : 
+   - Dans la quatrième fenêtre choisissez une taille de disque appropriée à allouer à votre VM (Nous avons décidez d'allouer 2.5Gb dans notre cas mais nous vous conseillons 4Gb pour éviter d'éventuelles problèmes) : 
 
 <img width="434" alt="image" src="https://github.com/user-attachments/assets/4b963c5c-9b59-4afe-9213-0f3d71bb9e77">
 
@@ -119,31 +117,31 @@
    - Ensuite confirmer à la dernière fenêtre la config
 
 2) **Installation de Debian sur nos VMs** : 
-   - Cliquer sur votre VM créée et aller dans l'onglet `Console` --> `Start now` : 
+   - Cliquez sur votre VM créée et allez dans l'onglet `Console` --> `Start now` : 
    - Ensuite commencez l'installation en sélectionnant `Graphical Install` et suivez la procédure (Vous pouvez choisir les paramètres que vous voulez pour la VM ou bien mettre les mêmes que nous)
    - Choisissez la langue, le pays et le clavier que vous voulez
    - L'installeur nous dit que la résolution DHCP à échoué et nous propose de configurer le réseau nous même : 
 
 <img width="671" alt="image" src="https://github.com/user-attachments/assets/3873cfd4-b540-4f9a-950b-95f60c51d860">
 
-   - On indique l'adresse IP qu'on veut attribuer à notre VM : 
+   - Indiquez l'adresse IP que vous voulez attribuer à notre VM : 
 
 <img width="673" alt="image" src="https://github.com/user-attachments/assets/043cbb1f-b307-41ca-a969-507ffd4eb643">
 
-   - On indique la passerelle par défaut qui est notre VM Routeur : 
+   - Indiquez la passerelle par défaut qui est votre VM Routeur : 
 
 <img width="673" alt="image" src="https://github.com/user-attachments/assets/31df6275-d8cd-4917-8a9d-a032a2b8fbc1">
 
-   - On indique le serveur de noms : 
+   - Indiquez le serveur de noms : 
 
 <img width="671" alt="image" src="https://github.com/user-attachments/assets/04fd4cac-af3a-4b64-90da-3359525d2137">
 
    - Indiquez ensuite le nom de la machine qui est un mot unique et qui identifie le système dans le réseau
-   - On indique ensuite le nom de domaine (dans notre cas `formation.lab`) : 
+   - Indiquez ensuite le nom de domaine (dans notre cas `formation.lab`) : 
 
 <img width="671" alt="image" src="https://github.com/user-attachments/assets/86fb9f08-b382-4161-bb35-7634f64a23f4">
 
-   - Créer le mot de passe du "Superutilisateur", le nom complet du nouvel utilisateur, l'identifiant et le mot de passe de celui-ci
+   - Créez le mot de passe du "Superutilisateur", le nom complet du nouvel utilisateur, l'identifiant et le mot de passe de celui-ci
    - Pour le partitionnement des disques choisissez `Assisté - utiliser un disque entier` : 
 
 <img width="670" alt="image" src="https://github.com/user-attachments/assets/1dc33ceb-b0b7-4a26-8839-ff7bc2414f50">
@@ -159,7 +157,7 @@
 
 <img width="671" alt="image" src="https://github.com/user-attachments/assets/fa5a9847-0030-4279-9aa7-f262d25af39c">
  
-   - Lorsque votre VM est installée démarrez là et connectez vous avec vos identifiants définit lors de l'installation
+   - Lorsque votre VM est installée, démarrez là et connectez vous avec vos identifiants définit lors de l'installation
    - Ensuite mettez les configs que vous voulez ;)
 
 ### Spécificité de notre VM3 Routeur : 
@@ -175,7 +173,7 @@ Pour se faire nous avons fait comme ceci :
 
 <img width="918" alt="image" src="https://github.com/user-attachments/assets/5c8a4d53-60c5-4358-bc65-ad58c31bc69b">
 
-   - Choisir le `Port` et cliquer sur `Ajouter`
+   - Choisissez le `Port` et cliquez sur `Ajouter`
 
 <img width="364" alt="image" src="https://github.com/user-attachments/assets/d165d963-ea33-480e-9884-43b4d60706ac">
 
@@ -184,15 +182,16 @@ Pour se faire nous avons fait comme ceci :
       - On attribue une adresse IP dans chacun des réseaux
       - On mentionne les "dns-nameservers"
       - On mentionne aussi un nom de domaine
+      - On définit la passerelle par défaut
 
 <img width="675" alt="image" src="https://github.com/user-attachments/assets/1773df08-b4b4-4b69-88e6-2de1a5f6e234">
 
-   - Ensuite on redémarre le service réseau de la VM pour que nos modifications s'appliquent : 
+   - Ensuite vous pouvez redémarrer le service réseau de la VM pour que vos modifications s'appliquent : 
 
       ```systemctl restart network```
 
-   - Et puis on peut vérifier que notre VM à bien les 3 cartes réseaux **UP** en faisant `ip a` ou bien `ip link show`.
-   - Et pour finir on teste les connectivités en faisant des `pings` 
+   - Et puis vous pouvez vérifier que votre VM à bien les 3 cartes réseaux **UP** en faisant `ip a` ou bien `ip link show`.
+   - Et pour finir vous pouvez tester les connectivités en faisant des `pings` 
       > Ex: `ping 192.168.1.10`, ma VM3 ping alors ma VM1
 
 ---
@@ -208,7 +207,7 @@ Pour se faire nous avons fait comme ceci :
 
          ```net.ipv4.ip_forward=1```
 
-      - Ensuite redémarrez la VM ou bien taper la commande suivante en console : 
+      - Ensuite redémarrez la VM ou bien tapez la commande suivante en console : 
 
          ```sysctl -w net.ipv4.ip_forward=1```
 
@@ -223,16 +222,16 @@ Pour se faire nous avons fait comme ceci :
 
          ```apt install iptables```
 
-      - Ensuite tapez les commandes suivantes afin de laisser passer les requêtes des 2 réseaux vers internet (et entre eux car `iptable` est un par-feu) : 
+      - Ensuite tapez les commandes suivantes afin de laisser passer les requêtes des 2 réseaux vers internet (et entre eux car `iptable` est un pare-feu) : 
 
          ```
          iptables -t nat -A POSTROUTING -o ens18 -j MASQUERADE
          iptables -A FORWARD -i ens19 -o ens20 -j ACCEPT
          iptables -A FORWARD -i ens20 -o ens19 -j ACCEPT
          ```
-         > La première ligne permet d'autoriser le trafic sortant tandis ce que les 2 autres autorisent les communications entre réseaux LAN
+         > La première ligne permet d'autoriser le trafic sortant tandis ce que les 2 autres lignes autorisent les communications entre les 2 réseaux LAN
 
-      - Ensuite on enregistre les règles qu'on a établis pour qu'elles persistent après un redémarrage : 
+      - Ensuite enregistrez les règles que vous venez d'établir pour qu'elles persistent après un redémarrage : 
 
          ```
          apt install iptables-persistent
