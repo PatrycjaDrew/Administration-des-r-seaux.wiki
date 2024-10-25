@@ -1,7 +1,5 @@
 ---
 
-**Date :** 17 octobre 2024
-
 **Auteurs :** De Henau Dudley, Drewnowska Patrycja, Detilleux Bruno
 
 **Date de rédaction :** 25/10/2024
@@ -84,23 +82,24 @@
 
  **Pour créer un volume `ZFS` en `RAID 1`** : 
 
-   1) Clique sur l'Hypervisor :  
+   1) Cliquez sur l'Hyperviseur :  
 
 ![UDS-10-25-2024_11_31_AM](https://github.com/user-attachments/assets/62a78ba6-796e-4af6-9d4e-ab481820315e)
 
-   2) Ensuite, clique sur les paramètres de Disques. Une fois la catégorie sélectionnée, on peut ensuite entrer dans la section ZFS : 
+   2) Ensuite, cliquez sur les paramètres de `Disques`. Une fois la catégorie sélectionnée, entrez dans la section `ZFS` : 
 
 ![UDS-10-25-2024_11_32_AM](https://github.com/user-attachments/assets/4a9accab-2a84-4984-be61-07652d0c350b)
 
-   3) Nous pourrons enfin en créer un en cliquant sur "Créer un ZFS".
+   3) Créez en un en cliquant sur `Créer un ZFS`.
 
 ![UDS-10-25-2024_11_29_AM](https://github.com/user-attachments/assets/3eabbae3-3849-4831-8283-cc5c72fd66c5)
 
-   4) Une fois arrivé ici, on va pouvoir ajouter les disques que l'on souhaite utiliser pour créer notre ZFS (ici, il n'y a plus de disque disponible étant donné que le ZFS était déjà créé).
-      Nous souhaitons aussi que ces deux disques soient mis en miroir (RAID 1) et donner un nom à notre ZFS (ici "VMs" car le disque sera utilisé uniquement pour l'espace de stockage des VMs).
+   4) Une fois arrivé ici, vous pouvez ajouter les disques que vous souhaitez utiliser pour créer votre ZFS (ici, il n'y a plus de disque disponible étant donné que le ZFS fut déjà créé).
+      
+Dans notre cas nous souhaitons aussi que ces deux disques soient mis en miroir (`RAID 1`) et nous donnons un nom à notre `ZFS` (ici `VMs` car le disque sera utilisé uniquement pour l'espace de stockage des VMs).
 
 ![UDS-10-25-2024_11_29_AM (1)](https://github.com/user-attachments/assets/65a57765-1efd-40ef-b682-5246c30c701e)
-* - Emplacement où se trouvent les disques libres ajoutables à notre ZFS.
+> (*) Emplacement où se trouvent les disques libres ajoutables à notre `ZFS`.
 
 
 
