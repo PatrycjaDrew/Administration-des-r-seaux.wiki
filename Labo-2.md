@@ -1,0 +1,55 @@
+# Procédure du Labo :
+
+## Setup De Notre Deuxième Proxmox :
+
+### Installation et Connexion
+
+Les instructions sont similaires à celles du laboratoire 1. Voici les points différents auxquels il faut faire attention lors de l'installation de notre deuxième Proxmox : 
+   1) Lors du paramétrage du réseau de notre Proxmox, il faudra : 
+      - `Management Interface` : Il faut ici choisir l'adaptateur réseau ayant la même adresse MAC que le bridge `mgmt` du Proxmox.
+      - `Hostname (FQDN)` : hyp-stu-GUID2.ephec.lab
+      - `IP Address` : 172.16.0.2GUID
+
+      ![fbvoiefopejfr](https://github.com/user-attachments/assets/9eb076b7-8cd3-4c7a-9cdf-5a2b5322ee04)
+
+      Le reste est identique au Labo 2. Ici, l'adaptateur réseau n'est pas correctement choisi. Si c'est votre cas, pas de panique, nous reviendrons sur la solution plus tard.
+
+      ![Sans titre](https://github.com/user-attachments/assets/19cb8a51-21c1-4d22-9eb0-527c9c457c46)
+      (Emplacement où l'on trouve l'adresse MAC de notre bridge `mgmt`)
+
+   2) Pour ce qui est de la connexion, cela se fait toujours depuis la machine "jump" sur laquelle on doit se connecter en RDP. Cependant, le lien à entrer change. L'URL de ce Proxmox devrait ressembler à ceci : `https://172.16.0.2{GUID}:8006/`
+
+      ![Adresseproxmox2guijump](https://github.com/user-attachments/assets/b37955c0-e6bb-4c77-ba6b-7f676400856b)
+
+   3) Enfin, une fois que l'on s'est assuré que le Proxmox est accessible depuis le web, nous pouvons accéder à notre machine en CLI. Nous en aurons besoin pour finaliser 2-3 détails de configuration.
+
+      ![accescliproxmox2](https://github.com/user-attachments/assets/28b9cdf8-430b-4ef4-9149-7fe7de0ba198)
+
+### Installation de Repos alternatifs :
+
+Lors de l'installation de Proxmox, les repos installés sont ceux de la version payante de Proxmox. Dans un environnement de production à usage éducatif, nous souhaitons passer aux repos alternatifs qui sont gratuits.
+
+   1) Pour cela, il va falloir supprimer les repositories déjà installés. Il suffit de se rendre dans ce dossier `/etc/apt/sources.list.d/*` et de tous les supprimer.
+      ![Suppressiondesrepopreexistant](https://github.com/user-attachments/assets/1d55395b-9e17-4f90-a654-efff362ec36c)
+
+   2) Une fois cela fait, ajoutez les repos souhaités dans le fichier de configuration source `/etc/apt/sources.list` et ajoutez-y les adresses de nos repos : 
+      ![Capture d’écran 2024-10-26 143021](https://github.com/user-attachments/assets/5ab5a129-dba8-4142-ab29-9f3643f16a57)
+
+      Une fois sauvegardé, vous pouvez vérifier si ceux-ci fonctionnent en exécutant la commande `apt update`.
+
+      ![aptupdatereussi](https://github.com/user-attachments/assets/6024cb27-2ccc-449e-bc92-58bd132fa166)
+      Si vous avez une erreur notant que le repo n'est pas accessible, c'est probablement dû à une faute de frappe dans un des repos que vous avez ajoutés dans `sources.list`.
+
+      Si vous le souhaitez, vous pouvez déjà mettre à jour les paquets installés sur votre machine.
+
+### Debug Choix adaptateur Proxmox :
+
+Si vous avez été distrait lors de l'initialisation de votre Proxmox et que le mauvais adaptateur réseau a été installé, pas de soucis. Dans l'interface CLI de Proxmox, il est possible de résoudre ce problème :
+
+   1) Une fois connecté dans le CLI (processus de connexion décrit plus haut), vous pouvez modifier le fichier `/etc/network/interfaces`.
+
+   2) Une fois dans le fichier, vous pouvez modifier l'adaptateur réseau. (Pour connaître l'adaptateur réseau auquel votre Proxmox doit être connecté, vous pouvez vous référer au point 1 de l'installation du Proxmox). Il vous suffit à partir de là de changer le nom de l'adaptateur réseau avec celui dont vous avez besoin : 
+      ![fichierconfinterface](https://github.com/user-attachments/assets/2c585eaf-a55c-4e09-82ef-af5a499c44fb)
+      Note : il faudra aussi désactiver l'interface non utilisée avec laquelle on a configuré Proxmox, comme entouré en rouge sur le schéma.
+
+   3) Une fois fini, il suffit d'entrer la commande `systemctl restart networking` pour que les nouveaux paramètres soient pris en compte.
