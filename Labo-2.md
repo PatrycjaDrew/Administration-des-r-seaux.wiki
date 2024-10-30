@@ -59,7 +59,7 @@ Si vous avez été distrait lors de l'initialisation de votre Proxmox et que le 
 - Un bridge appelé `san` : 
    - Adresse IP : `10.250.3.34` (et pour le deuxième Proxmox : `10.250.3.234`)
    - On le lie à l'interface physique connectée au réseau `san` qui est `enp6s20` dans notre cas
-   - On met un MTU de `9000` (si jamais en interface graphique vous avez une erreur qui vous empêche de le mettre reportez-vous à la rubrique [Troubleshoot MTU](https://github.com/PatrycjaDrew/Administration-des-r-seaux/wiki/Labo-2/troubleshoot-mtu-)
+   - On met un MTU de `9000` (si jamais en interface graphique vous avez une erreur qui vous empêche de le mettre reportez-vous à la rubrique [Troubleshoot MTU](https://github.com/PatrycjaDrew/Administration-des-r-seaux/wiki/Labo-2#troubleshoot-mtu-)
 
 **Screenshot**
 
