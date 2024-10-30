@@ -6,9 +6,9 @@
 
 Les instructions sont similaires à celles du laboratoire 1. Voici les points différents auxquels il faut faire attention lors de l'installation de notre deuxième Proxmox : 
    1) Lors du paramétrage du réseau de notre Proxmox, il faudra : 
-      - `Management Interface` : Il faut ici choisir l'adaptateur réseau ayant la même adresse MAC que le bridge `mgmt` du Proxmox.
-      - `Hostname (FQDN)` : hyp-stu-GUID2.ephec.lab
-      - `IP Address` : 172.16.0.2GUID
+      - **Management Interface** : Il faut ici choisir l'adaptateur réseau ayant la même adresse MAC que le bridge `mgmt` du Proxmox.
+      - **Hostname (FQDN)** : `hyp-stu-GUID2.ephec.lab`
+      - **IP Address** : `172.16.0.2GUID`
 
       ![fbvoiefopejfr](https://github.com/user-attachments/assets/9eb076b7-8cd3-4c7a-9cdf-5a2b5322ee04)
 
@@ -53,3 +53,33 @@ Si vous avez été distrait lors de l'initialisation de votre Proxmox et que le 
       Note : il faudra aussi désactiver l'interface non utilisée avec laquelle on a configuré Proxmox, comme entouré en rouge sur le schéma.
 
    3) Une fois fini, il suffit d'entrer la commande `systemctl restart networking` pour que les nouveaux paramètres soient pris en compte.
+
+## Préparation / Mise en place des différents réseaux : 
+### Création des 3 nouveaux Linux Bridges : 
+- Un bridge appelé `san` : 
+   - Adresse IP : `10.250.3.34` (et pour le deuxième Proxmox : `10.250.3.234`)
+   - On le lie à l'interface physique connectée au réseau `san` qui est `enp6s20` dans notre cas
+   - On met un MTU de `9000` (si jamais en interface graphique vous avez une erreur qui vous empêche de le mettre reportez-vous à la rubrique [Troubleshoot MTU](https://github.com/PatrycjaDrew/Administration-des-r-seaux/wiki/Labo-2/troubleshoot-mtu-)
+
+**Screenshot**
+
+- Un bridge appelé `migration` : 
+   - Adresse IP : `10.250.34.34` (et pour le deuxième Proxmox : `10.250.34.234`)
+   - On le lie à l'interface physique connectée au réseau `mig` qui est `enp6s19` dans notre cas
+
+**Screenshot**
+
+- Un bridge appelé `lan` : 
+   - Pas d'adresse IP !
+   - On active les VLANs
+   - On le lie à l'interface physique connectée au réseau `lan` qui est `enp6s21` dans notre cas
+
+**Screenshot**
+
+---
+
+## Troubleshoot MTU : 
+- Il faut aller modifier directement le fichier de configuration `/etc/network/interfaces` dans le Proxmox en CLI.
+- On ajoute alors la ligne `mtu 9000` au niveau de l'interface adéquate, `enp6s20` dans notre cas
+
+**Screenshot**
