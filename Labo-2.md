@@ -59,22 +59,26 @@ Si vous avez été distrait lors de l'initialisation de votre Proxmox et que le 
 - Un bridge appelé `san` : 
    - Adresse IP : `10.250.3.34` (et pour le deuxième Proxmox : `10.250.3.234`)
    - On le lie à l'interface physique connectée au réseau `san` qui est `enp6s20` dans notre cas
-   - On met un MTU de `9000` (si jamais en interface graphique vous avez une erreur qui vous empêche de le mettre reportez-vous à la rubrique [Troubleshoot MTU](https://github.com/PatrycjaDrew/Administration-des-r-seaux/wiki/Labo-2#troubleshoot-mtu-)
+   - On met un MTU de `9000` (si jamais en interface graphique vous avez une erreur qui vous empêche de le mettre reportez-vous à la rubrique [Troubleshoot MTU](https://github.com/PatrycjaDrew/Administration-des-r-seaux/wiki/Labo-2#troubleshoot-mtu-))
 
-**Screenshot**
+![Config-Bridge-San](https://github.com/user-attachments/assets/8b54eef0-2af7-46b5-b5ee-448f1b58d2b6)
 
 - Un bridge appelé `migration` : 
    - Adresse IP : `10.250.34.34` (et pour le deuxième Proxmox : `10.250.34.234`)
    - On le lie à l'interface physique connectée au réseau `mig` qui est `enp6s19` dans notre cas
 
-**Screenshot**
+![Config-Bridge-Mig](https://github.com/user-attachments/assets/9e969547-6f9a-45d1-94b7-22016b28d0e4)
 
 - Un bridge appelé `lan` : 
    - Pas d'adresse IP !
    - On active les VLANs
    - On le lie à l'interface physique connectée au réseau `lan` qui est `enp6s21` dans notre cas
 
-**Screenshot**
+![Config-Bridge-Lan](https://github.com/user-attachments/assets/569bf8cf-889f-402e-809c-dda528ccf4e5)
+
+**Après ça vous devriez avoir une configuration réseau qui ressemble à celle-ci :**
+
+![Config-Reseau-Proxmox341](https://github.com/user-attachments/assets/a87ec45b-06d1-4bd8-be3c-bf3bd6f10c9a)
 
 ---
 
@@ -82,4 +86,6 @@ Si vous avez été distrait lors de l'initialisation de votre Proxmox et que le 
 - Il faut aller modifier directement le fichier de configuration `/etc/network/interfaces` dans le Proxmox en CLI.
 - On ajoute alors la ligne `mtu 9000` au niveau de l'interface adéquate, `enp6s20` dans notre cas
 
-**Screenshot**
+![Config-Shell-MTU-San](https://github.com/user-attachments/assets/43e10d96-8b60-40f3-af1f-4279301595da)
+
+## Création d'un Cluster : 
