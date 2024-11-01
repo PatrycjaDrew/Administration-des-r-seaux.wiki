@@ -89,3 +89,75 @@ Si vous avez été distrait lors de l'initialisation de votre Proxmox et que le 
 ![Config-Shell-MTU-San](https://github.com/user-attachments/assets/43e10d96-8b60-40f3-af1f-4279301595da)
 
 ## Création d'un Cluster : 
+__Dans notre cas le cluster à déjà été fait, certaines fenêtres ne sont plus modifiable et donc non présentable__
+- Dans notre **premier** hyperviseur (contenant nos VMs) nous allons créer un Cluster comme suit (encadrés rouge) : 
+> Nous pouvons voir que nous sommes dans notre Premier Proxmox grâce à l'adresse IP dans la barre de navigation (encadré en vert).
+
+![Cluster-Creation1](https://github.com/user-attachments/assets/45b83031-b1fa-4f24-bf5a-73772da9a027)
+
+- Nous nommons notre cluster `cluster-34` et nous le lions au réseau `mig` définis un peu plus tôt
+
+![Cluster-Creation2](https://github.com/user-attachments/assets/57c8fc5c-e6b5-4bd8-8992-cbb047d3621b)
+
+- Avant d'aller sur notre **deuxième** hyperviseur pour l'ajouter au Cluster nous avons besoin des infos contenue dans le **premier** hyperviseur : 
+
+![Join-Cluster3](https://github.com/user-attachments/assets/a6d49094-546d-4df2-9f20-c9b254ca35bb)
+
+- On clique sur le bouton `Copy Information`
+
+![Join-Cluster2](https://github.com/user-attachments/assets/680956db-5ade-45a3-bf91-31b081bc0dfa)
+
+- On va dans notre **deuxième** hyperviseur pour l'ajouter au cluster (en collant les informations copiée du premier hyperviseur)
+
+![Join-Cluster3](https://github.com/user-attachments/assets/1f50e456-1476-44bd-a5d2-d490714cbfe2)
+
+> Une fois un Cluster créer il est impossible de le modifier ou de le supprimer... Le seul moyen est de ré-installer les hyperviseurs et tout reconfigurer depuis le début.
+
+- Pour terminer on doit définir le réseau `migration` au Cluster afin qu'il sache quel réseau utiliser lors de migrations : 
+
+![Migration-settings1](https://github.com/user-attachments/assets/f9f98761-19a2-43f6-ba08-82eac6537573)
+
+![Migration-settings2](https://github.com/user-attachments/assets/7bd7ff94-2d3d-4ea2-bb57-dfdeee7ffff1)
+
+
+- Une fois avoir terminé les procédures précédentes vous devriez obtenir une configuration comme suit : 
+
+![Cluster-Config](https://github.com/user-attachments/assets/73bdb06a-939e-47af-9e2d-77931a3b0418)
+
+
+*Par faute d'avoir fait les procédures avant de rédiger ce rapport il nous est impossible de montrer certaines fenêtres qui apparaissent lors de la configuration d'un Cluster. Cependant si vous respectez scrupuleusement nos consignes tout devrez bien se dérouler pour vous.*
+
+
+## Configuration du SAN : 
+- On va créer un nouvel espace de stockage `iSCSI` : 
+
+![New-storage-iSCSI](https://github.com/user-attachments/assets/c16d07f4-cf79-4585-8e66-d047ec448f28)
+
+- On complète les champs en faisant attention à ceci : 
+   - Le portail étant `10.250.HYPID.1` (donc `10.250.3.1` dans notre cas)
+   - On choisit bien la target correspondant à notre groupe c'est à dire `34`
+   - On met le champs **Nodes** sur `All (No restrictions)`
+
+![Config-storage-iSCSI](https://github.com/user-attachments/assets/2f13d371-59ba-4178-9e77-b1f8d5ed35c1)
+
+
+- Ensuite on créer un nouveau `LVM` au niveau du Datacenter : 
+
+![New-LVM](https://github.com/user-attachments/assets/8474789b-0d64-4299-8c2c-6f1174e57ecb)
+
+- On complète les champs en faisant attention à ceci : 
+   - On choisit notre disque `iSCSI` comme stockage de base
+   - On choisit le volume de base portant le numéro de notre groupe (donc `34`)
+   - On met le champs **Nodes** sur `All (No restrictions)`
+   - Et on coche l'option `Shared`
+
+![Config-LVM](https://github.com/user-attachments/assets/93291fa3-0fef-480d-b9ba-b948262fafa9)
+
+---
+
+### Vous avez désormais fini de mettre en place un Cluster d'hyperviseurs Proxmox.  
+- Vous pouvez alors tester les connectivités entre vos VMs en faisant des Pings.  
+- Puis vous pouvez déplacer l'interface de vos deux VMs vers le nouveau Linux Bridge `lan`.  
+- Ensuite vous pouvez migrer une de vos VMs dans le **deuxième** hyperviseur comme suit : Clique droit `VM 100` --> `Migrer`
+  > Attention à choisir comme espace de stockage de destination le LVM créer !  
+- On vérifie si elle savent toujours se ping.
