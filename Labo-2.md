@@ -1,6 +1,6 @@
-# Procédure du Labo :
+# Procédure du Labo
 
-## Setup De Notre Deuxième Proxmox :
+## Setup De Notre Deuxième Proxmox
 
 ### Installation et Connexion
 
@@ -25,7 +25,7 @@ Les instructions sont similaires à celles du laboratoire 1. Voici les points di
 
       ![accescliproxmox2](https://github.com/user-attachments/assets/28b9cdf8-430b-4ef4-9149-7fe7de0ba198)
 
-### Installation de Repos alternatifs :
+### Installation de Repos alternatifs
 
 Lors de l'installation de Proxmox, les repos installés sont ceux de la version payante de Proxmox. Dans un environnement de production à usage éducatif, nous souhaitons passer aux repos alternatifs qui sont gratuits.
 
@@ -42,7 +42,7 @@ Lors de l'installation de Proxmox, les repos installés sont ceux de la version 
 
       Si vous le souhaitez, vous pouvez déjà mettre à jour les paquets installés sur votre machine.
 
-### Debug Choix adaptateur Proxmox :
+### Debug Choix adaptateur Proxmox
 
 Si vous avez été distrait lors de l'initialisation de votre Proxmox et que le mauvais adaptateur réseau a été installé, pas de soucis. Dans l'interface CLI de Proxmox, il est possible de résoudre ce problème :
 
@@ -54,8 +54,8 @@ Si vous avez été distrait lors de l'initialisation de votre Proxmox et que le 
 
    3) Une fois fini, il suffit d'entrer la commande `systemctl restart networking` pour que les nouveaux paramètres soient pris en compte.
 
-## Préparation / Mise en place des différents réseaux : 
-### Création des 3 nouveaux Linux Bridges : 
+## Préparation / Mise en place des différents réseaux
+### Création des 3 nouveaux Linux Bridges
 - Un bridge appelé `san` : 
    - Adresse IP : `10.250.3.34` (et pour le deuxième Proxmox : `10.250.3.234`)
    - On le lie à l'interface physique connectée au réseau `san` qui est `enp6s20` dans notre cas
@@ -82,13 +82,13 @@ Si vous avez été distrait lors de l'initialisation de votre Proxmox et que le 
 
 ---
 
-## Troubleshoot MTU : 
+## Troubleshoot MTU
 - Il faut aller modifier directement le fichier de configuration `/etc/network/interfaces` dans le Proxmox en CLI.
 - On ajoute alors la ligne `mtu 9000` au niveau de l'interface adéquate, `enp6s20` dans notre cas
 
 ![Config-Shell-MTU-San](https://github.com/user-attachments/assets/43e10d96-8b60-40f3-af1f-4279301595da)
 
-## Création d'un Cluster : 
+## Création d'un Cluster
 __Dans notre cas le cluster à déjà été fait, certaines fenêtres ne sont plus modifiable et donc non présentable__
 - Dans notre **premier** hyperviseur (contenant nos VMs) nous allons créer un Cluster comme suit (encadrés rouge) : 
 > Nous pouvons voir que nous sommes dans notre Premier Proxmox grâce à l'adresse IP dans la barre de navigation (encadré en vert).
@@ -128,7 +128,7 @@ __Dans notre cas le cluster à déjà été fait, certaines fenêtres ne sont pl
 *Par faute d'avoir fait les procédures avant de rédiger ce rapport il nous est impossible de montrer certaines fenêtres qui apparaissent lors de la configuration d'un Cluster. Cependant si vous respectez scrupuleusement nos consignes tout devrez bien se dérouler pour vous.*
 
 
-## Configuration du SAN : 
+## Configuration du SAN
 - On va créer un nouvel espace de stockage `iSCSI` : 
 
 ![New-storage-iSCSI](https://github.com/user-attachments/assets/c16d07f4-cf79-4585-8e66-d047ec448f28)
@@ -155,7 +155,8 @@ __Dans notre cas le cluster à déjà été fait, certaines fenêtres ne sont pl
 
 ---
 
-### Vous avez désormais fini de mettre en place un Cluster d'hyperviseurs Proxmox.  
+## Validation
+**Vous avez désormais fini de mettre en place un Cluster d'hyperviseurs Proxmox.**  
 - Vous pouvez alors tester les connectivités entre vos VMs en faisant des Pings.  
 - Puis vous pouvez déplacer l'interface de vos deux VMs vers le nouveau Linux Bridge `lan`.  
 - Ensuite vous pouvez migrer une de vos VMs dans le **deuxième** hyperviseur comme suit : Clique droit `VM 100` --> `Migrer`
