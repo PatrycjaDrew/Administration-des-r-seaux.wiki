@@ -161,4 +161,4 @@ __Dans notre cas le cluster à déjà été fait, certaines fenêtres ne sont pl
 - Puis vous pouvez déplacer l'interface de vos deux VMs vers le nouveau Linux Bridge `lan`.  
 - Ensuite vous pouvez migrer une de vos VMs dans le **deuxième** hyperviseur comme suit : Clique droit `VM 100` --> `Migrer`
   > Attention à choisir comme espace de stockage de destination le LVM créer !  
-- On vérifie si elle savent toujours se ping.
+- On vérifie si elles savent toujours se ping.
