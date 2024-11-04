@@ -18,7 +18,7 @@ Les instructions sont similaires à celles du laboratoire 1. Voici les points di
 
       ![fbvoiefopejfr](https://github.com/user-attachments/assets/9eb076b7-8cd3-4c7a-9cdf-5a2b5322ee04)
 
-      Le reste est identique au Labo 2. Ici, l'adaptateur réseau n'est pas correctement choisi. Si c'est votre cas, pas de panique, nous reviendrons sur la solution plus tard.
+      Le reste est identique au [Labo 1](https://github.com/PatrycjaDrew/Administration-des-r-seaux/wiki/Labo-1#installation-et-connexion-%C3%A0-notre-premier-proxmox-). Ici, l'adaptateur réseau n'est pas correctement choisi. Si c'est votre cas, pas de panique, nous reviendrons sur la solution plus tard.
 
       ![Sans titre](https://github.com/user-attachments/assets/19cb8a51-21c1-4d22-9eb0-527c9c457c46)
       (Emplacement où l'on trouve l'adresse MAC de notre bridge `mgmt`)
