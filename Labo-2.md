@@ -1,3 +1,9 @@
+---
+**Auteurs :** De Henau Dudley, Drewnowska Patrycja, Detilleux Bruno
+
+**Date de rédaction :** 3/11/2024
+
+---
 # Procédure du Labo
 
 ## Setup De Notre Deuxième Proxmox
