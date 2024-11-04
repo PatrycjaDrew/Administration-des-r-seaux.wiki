@@ -158,7 +158,23 @@ __Dans notre cas le cluster à déjà été fait, certaines fenêtres ne sont pl
 ## Validation
 **Vous avez désormais fini de mettre en place un Cluster d'hyperviseurs Proxmox.**  
 - Vous pouvez alors tester les connectivités entre vos VMs en faisant des Pings.  
-- Puis vous pouvez déplacer l'interface de vos deux VMs vers le nouveau Linux Bridge `lan`.  
-- Ensuite vous pouvez migrer une de vos VMs dans le **deuxième** hyperviseur comme suit : Clique droit `VM 100` --> `Migrer`
+- Puis vous pouvez déplacer l'interface de vos deux VMs vers le nouveau Linux Bridge `lan`.
+  
+<img width="458" alt="Changing-Interface-VM101-VM102" src="https://github.com/user-attachments/assets/0f92204f-ec49-4a2d-a9c5-79de6512d7aa">
+
+- Ensuite vous pouvez migrer une de vos VMs dans le **deuxième** hyperviseur comme suit :  
+   - Tout d'abord vous devez changer le média CD/DVD en le mettant sur `none` car il ne peut pas migrer l'image de l'OS : 
+
+<img width="960" alt="Changing-storage-VM101" src="https://github.com/user-attachments/assets/2c9f1ab6-e2f1-4a7d-8f21-7e18426ad514">
+
+<img width="307" alt="Changing-storage-VM101-config" src="https://github.com/user-attachments/assets/45763dfb-2b73-468d-bdbe-910af087e983">
+
+   - Vous pouvez maintenant migrer votre VM :  
+      `VM 101` --> `Migrer`
+
+![Migration-VM101-menu](https://github.com/user-attachments/assets/60dc19b1-a701-4aa4-9b2f-b21110b77311)
+
+<img width="649" alt="Migrate-VM101-config" src="https://github.com/user-attachments/assets/1d2049ed-b32c-49a8-aca9-d5f5701f33c0">
+
   > Attention à choisir comme espace de stockage de destination le LVM créer !  
-- On vérifie si elles savent toujours se ping.
+- Vous pouvez vérifier si elles savent toujours se ping, ce qui doit être le cas si vous avez tout bien fait comme il faut !
