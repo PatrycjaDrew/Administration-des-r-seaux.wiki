@@ -17,7 +17,7 @@ Les instructions sont similaires à celles du laboratoire 1. Voici les points di
       ![Sans titre](https://github.com/user-attachments/assets/19cb8a51-21c1-4d22-9eb0-527c9c457c46)
       (Emplacement où l'on trouve l'adresse MAC de notre bridge `mgmt`)
 
-   2) Pour ce qui est de la connexion, cela se fait toujours depuis la machine "jump" sur laquelle on doit se connecter en RDP. Cependant, le lien à entrer change. L'URL de ce Proxmox devrait ressembler à ceci : `https://172.16.0.2{GUID}:8006/`
+   2) Pour ce qui est de la connexion, cela se fait toujours depuis la machine "jump" sur laquelle on doit se connecter en RDP. Cependant, le lien à utiliser change. L'URL de ce Proxmox devrait ressembler à ceci : `https://172.16.0.2{GUID}:8006/`
 
       ![Adresseproxmox2guijump](https://github.com/user-attachments/assets/b37955c0-e6bb-4c77-ba6b-7f676400856b)
 
@@ -29,7 +29,7 @@ Les instructions sont similaires à celles du laboratoire 1. Voici les points di
 
 Lors de l'installation de Proxmox, les repos installés sont ceux de la version payante de Proxmox. Dans un environnement de production à usage éducatif, nous souhaitons passer aux repos alternatifs qui sont gratuits.
 
-   1) Pour cela, il va falloir supprimer les repositories déjà installés. Il suffit de se rendre dans ce dossier `/etc/apt/sources.list.d/*` et de tous les supprimer.
+   1) Pour cela, il va falloir supprimer les repositories déjà installés. Il suffit de se rendre dans ce dossier `/etc/apt/sources.list.d/*` et de les supprimer tous.
       ![Suppressiondesrepopreexistant](https://github.com/user-attachments/assets/1d55395b-9e17-4f90-a654-efff362ec36c)
 
    2) Une fois cela fait, ajoutez les repos souhaités dans le fichier de configuration source `/etc/apt/sources.list` et ajoutez-y les adresses de nos repos : 
@@ -95,7 +95,7 @@ __Dans notre cas le cluster à déjà été fait, certaines fenêtres ne sont pl
 
 ![Cluster-Creation1](https://github.com/user-attachments/assets/45b83031-b1fa-4f24-bf5a-73772da9a027)
 
-- Nous nommons notre cluster `cluster-34` et nous le lions au réseau `mig` définis un peu plus tôt
+- Nous nommons notre cluster `cluster-34` et nous le lions au réseau `mig` défini un peu plus tôt
 
 ![Cluster-Creation2](https://github.com/user-attachments/assets/57c8fc5c-e6b5-4bd8-8992-cbb047d3621b)
 
@@ -111,7 +111,7 @@ __Dans notre cas le cluster à déjà été fait, certaines fenêtres ne sont pl
 
 ![Join-Cluster3](https://github.com/user-attachments/assets/1f50e456-1476-44bd-a5d2-d490714cbfe2)
 
-> Une fois un Cluster créer il est impossible de le modifier ou de le supprimer... Le seul moyen est de ré-installer les hyperviseurs et tout reconfigurer depuis le début.
+> Une fois un cluster créé il est impossible de le modifier ou de le supprimer... Le seul moyen est de ré-installer les hyperviseurs et tout reconfigurer depuis le début.
 
 - Pour terminer on doit définir le réseau `migration` au Cluster afin qu'il sache quel réseau utiliser lors de migrations : 
 
@@ -120,12 +120,12 @@ __Dans notre cas le cluster à déjà été fait, certaines fenêtres ne sont pl
 ![Migration-settings2](https://github.com/user-attachments/assets/7bd7ff94-2d3d-4ea2-bb57-dfdeee7ffff1)
 
 
-- Une fois avoir terminé les procédures précédentes vous devriez obtenir une configuration comme suit : 
+- Une fois les procédures précédentes terminées vous devriez obtenir une configuration comme suit : 
 
 ![Cluster-Config](https://github.com/user-attachments/assets/73bdb06a-939e-47af-9e2d-77931a3b0418)
 
 
-*Par faute d'avoir fait les procédures avant de rédiger ce rapport il nous est impossible de montrer certaines fenêtres qui apparaissent lors de la configuration d'un Cluster. Cependant si vous respectez scrupuleusement nos consignes tout devrez bien se dérouler pour vous.*
+*Faute d'avoir réalisé les procédures avant de rédiger ce rapport il nous est impossible de montrer certaines fenêtres qui apparaissent lors de la configuration d'un Cluster. Cependant si vous respectez scrupuleusement nos consignes tout devrait bien se dérouler pour vous.*
 
 
 ## Configuration du SAN
@@ -141,7 +141,7 @@ __Dans notre cas le cluster à déjà été fait, certaines fenêtres ne sont pl
 ![Config-storage-iSCSI](https://github.com/user-attachments/assets/2f13d371-59ba-4178-9e77-b1f8d5ed35c1)
 
 
-- Ensuite on créer un nouveau `LVM` au niveau du Datacenter : 
+- Ensuite on crée un nouveau `LVM` au niveau du Datacenter : 
 
 ![New-LVM](https://github.com/user-attachments/assets/8474789b-0d64-4299-8c2c-6f1174e57ecb)
 
