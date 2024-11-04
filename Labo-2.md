@@ -177,10 +177,9 @@ __Dans notre cas le cluster à déjà été fait, certaines fenêtres ne sont pl
 
    - Vous pouvez maintenant migrer votre VM :  
       `VM 101` --> `Migrer`
+*NOTE : Le disque de destination à sélectionner doit être du même type. Ici, sur l'hyperviseur 2, il a fallu créer un ZFS en miroir (mirror 0) comme on l'a déjà fait au labo 1 pour stocker nos 3 VMs. Pour créer votre disque ZFS, référez-vous au Labo 1.*
+![image](https://github.com/user-attachments/assets/9432a2e2-faa3-4079-b914-b126b8b74dd5)
+![Sans titre](https://github.com/user-attachments/assets/62fe59ee-c220-41e9-9077-411b2b23ce97)
 
-![Migration-VM101-menu](https://github.com/user-attachments/assets/60dc19b1-a701-4aa4-9b2f-b21110b77311)
-
-<img width="649" alt="Migrate-VM101-config" src="https://github.com/user-attachments/assets/1d2049ed-b32c-49a8-aca9-d5f5701f33c0">
-
-  > Attention à choisir comme espace de stockage de destination le LVM créer !  
+  > Attention à choisir comme espace de stockage de destination le VMs (ZFS) créer !  
 - Vous pouvez vérifier si elles savent toujours se ping, ce qui doit être le cas si vous avez tout bien fait comme il faut !
