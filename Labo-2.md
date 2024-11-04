@@ -177,7 +177,7 @@ __Dans notre cas le cluster à déjà été fait, certaines fenêtres ne sont pl
 
    - Vous pouvez maintenant migrer votre VM :  
       `VM 101` --> `Migrer`
-*NOTE : Le disque de destination à sélectionner doit être du même type. Ici, sur l'hyperviseur 2, il a fallu créer un ZFS en miroir (mirror 0) comme on l'a déjà fait au labo 1 pour stocker nos 3 VMs. Pour créer votre disque ZFS, référez-vous au Labo 1.*
+*NOTE : Le disque de destination à sélectionner doit être du même type. Ici, sur l'hyperviseur 2, il a fallu créer un ZFS en miroir (mirror 0) comme on l'a déjà fait au [labo 1](https://github.com/PatrycjaDrew/Administration-des-r-seaux/wiki/Labo-1#cr%C3%A9ation-de-notre-volume-zfs-) pour stocker nos 3 VMs. Pour créer votre disque ZFS, référez-vous au Labo 1.*
 ![image](https://github.com/user-attachments/assets/9432a2e2-faa3-4079-b914-b126b8b74dd5)
 ![Sans titre](https://github.com/user-attachments/assets/62fe59ee-c220-41e9-9077-411b2b23ce97)
 
