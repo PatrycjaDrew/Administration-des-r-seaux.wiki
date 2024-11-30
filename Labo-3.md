@@ -38,3 +38,21 @@ Avant d'installer Windows sur les machine virtuelles il faut d'abord installer l
 2. Ici on va devoir installer le `Windows Server de 2022` et on peut faire cela en utilisant ce lien : https://go.microsoft.com/fwlink/p/?LinkID=2195280&clcid=0x409&culture=en-us&country=US ou bien si ce lien ne fonctionne pas, il faut se rendre sur cet autre lien et remplir un formulair : https://info.microsoft.com/ww-landing-windows-server-2022.html
 
 
+## Création de 2 VM avec Windows
+
+Pour ce labo, il va faloir créer 2 VM une qui sera le **serveur **et l'autre qui sera le **client**.
+
+1. Faite un clique droit sur `hyp-stu-341` et ensuite sur `create VM` afin de pourvoir créer la première VM qui sera la **VM serveur**
+
+2. Pour l'OS de cette machine virtuelle, il faut choisir le `Windows Server de 2022` qu'on a téléchargé dans l'étape précédente
+![Screenshot_2](https://github.com/user-attachments/assets/a5e85bf7-09b1-4134-b346-77bda05a2f6f)
+
+3. Dans `Disks` séléctionnez le stockage `lvm`et faite en sorte de ne pas dépasser `50Go` de disque dur la VM
+![Screenshot_3](https://github.com/user-attachments/assets/76d50427-f7f8-46bd-8b80-f32b59fcca13)
+
+4. Dans `Network`, sélectionnez **vmbr0** pour le `Bridge`
+![Screenshot_4](https://github.com/user-attachments/assets/fafd44fc-cfbc-41bc-8f27-1d0aa1a46574)
+
+5. Refaite exactement les mêmes étapes pour créer la VM client sauf pour l'étape du `Network`, où il va faloir sélectionner **vmbr1** pour le `Bridge`
+
+
