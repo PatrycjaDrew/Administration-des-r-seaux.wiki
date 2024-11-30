@@ -56,3 +56,21 @@ Pour ce labo, il va faloir créer 2 VM une qui sera le **serveur **et l'autre qu
 5. Refaites exactement les mêmes étapes pour créer la **VM client**, **MAIS** pour l'étape du `Network`, sélectionnez **vmbr1** comme `Bridge`
 
 
+
+# Questions
+**1. A quoi correspond l’acronyme “fsmo” dans le cadre de ce cours ? Expliquez brièvement le concept associé.**
+
+FSMO c'est à dire Flexible Single Master Operation, c'est un ensemble de rôles dans Active Directory
+
+**2. Qu’est-ce qu’une GPO? A quoi ça sert?**
+
+GPO ou Group Policy Object une methode qui permet de gérer et de configurer et de sécuriser un ensemble d'ordinateurs et l'environnement de travail des utilisateurs. Ils permettent de simplifier l'administration d'un réseau car ils permettent de gérer les configurations d'une manière centralisée et sur un grand nombre de machines.
+
+Ca sert principalement à la gestion de paramètres de sécurités comme par exemple les mots de passes ou le verouillage de sessions, à l'installation de mises à jour automatiques de logiciels et à l'automatisation de certaines taches 
+
+
+**3. Dans les User Groups, quelle est la différence entre un Security Group et un Distribution Group? Quels sont les scopes possible d’un Security Group et à quoi correspond chaque scope?**
+
+
+
+
