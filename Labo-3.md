@@ -60,7 +60,14 @@ Pour ce labo, il va faloir créer 2 VM une qui sera le **serveur **et l'autre qu
 # Questions
 **1. A quoi correspond l’acronyme “fsmo” dans le cadre de ce cours ? Expliquez brièvement le concept associé.**
 
-FSMO c'est à dire Flexible Single Master Operation, c'est un ensemble de rôles dans Active Directory
+FSMO c'est à dire Flexible Single Master Operation, c'est un ensemble de rôles dans l'Active Directory qui sont de la responsabilité d'un contrôleur de domaine.
+
+Il y a 5 rôles FSMO: 
+1. Maître du schéma : 
+2. Maître d'attribution des noms de domaines
+3. Maître RID
+4. Emulateur PDC
+5. Maître d'infrastructure 
 
 **2. Qu’est-ce qu’une GPO? A quoi ça sert?**
 
