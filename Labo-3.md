@@ -37,6 +37,10 @@ Avant d'installer Windows sur les machine virtuelles il faut d'abord installer l
 
 2. Ici on va devoir installer le `Windows Server de 2022` et on peut faire cela en utilisant ce lien : https://go.microsoft.com/fwlink/p/?LinkID=2195280&clcid=0x409&culture=en-us&country=US ou bien si ce lien ne fonctionne pas, il faut se rendre sur cet autre lien et remplir un formulair : https://info.microsoft.com/ww-landing-windows-server-2022.html
 
+## Installation de virtio
+
+Afin de pouvoir attacher du matériel virtuel virtio, installer cet ISO : `https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso` exactement comme à l'étape précédente pour Windows Server de 2022 et donnez lui comme nom `virtio.iso`
+
 
 ## Création de 2 VM avec Windows
 
@@ -45,7 +49,8 @@ Pour ce labo, il va faloir créer 2 VM une qui sera le **serveur **et l'autre qu
 1. Faites un clic droit sur `hyp-stu-341`, puis cliquez sur `create VM` afin de pourvoir créer la première VM qui sera la **VM serveur**
 
 2. Dans `OS`, choisissez l'OS `Windows Server de 2022` que vous avez téléchargé dans l'étape précédente
-![Screenshot_2](https://github.com/user-attachments/assets/a5e85bf7-09b1-4134-b346-77bda05a2f6f)
+![Screenshot_6](https://github.com/user-attachments/assets/52a0183e-f777-4140-8540-a73e32a57931)
+
 
 3. Dans `Disks` séléctionnez le stockage `lvm` et faite en sorte de ne pas dépasser `50Go` de disque dur la VM
 ![Screenshot_3](https://github.com/user-attachments/assets/76d50427-f7f8-46bd-8b80-f32b59fcca13)
