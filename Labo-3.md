@@ -454,6 +454,27 @@ Une fois terminé, on peux fermer la fenêtre.
 
 </details>
 
+# Configuration Active Directory (AD)
+
+Nous voulons maitenant configurer notre AD fraichement installé. Pour cela, nous nous rendons dans un premier temps sur notre dashboard. 
+
+<details>
+  <summary>Image</summary>
+
+![65](https://github.com/user-attachments/assets/fbd2ab13-e7b3-4414-862e-cff5ae32c80f)
+
+</details>
+
+Nous souhaitons créer notre foret et nommer notre root domain.
+
+<details>
+  <summary>Image</summary>
+
+![66](https://github.com/user-attachments/assets/12846950-0419-45dd-91c7-3ee677dacd46)
+
+</details>
+
+Nous nous assuront que nos deux options sont bien séléctionné et nous choissisons notre mot de passe pour notre DSRM.
 
 
 # Questions
