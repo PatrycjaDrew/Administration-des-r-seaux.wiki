@@ -62,6 +62,14 @@ Pour ce labo, il va faloir créer 2 VM une qui sera le **serveur **et l'autre qu
 
 
 
+
+
+
+
+
+
+
+
 # Questions
 **1. A quoi correspond l’acronyme “fsmo” dans le cadre de ce cours ? Expliquez brièvement le concept associé.**
 
