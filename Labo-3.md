@@ -476,6 +476,77 @@ Nous souhaitons créer notre foret et nommer notre root domain.
 
 Nous nous assuront que nos deux options sont bien séléctionné et nous choissisons notre mot de passe pour notre DSRM.
 
+<details>
+  <summary>Image</summary>
+
+![67](https://github.com/user-attachments/assets/a1f272f1-de73-4626-b526-e906b83c0de7)
+
+</details>
+
+Nous ne souhaitons pas de DNS delegations. Nous passons.
+
+<details>
+  <summary>Image</summary>
+
+![68](https://github.com/user-attachments/assets/d9dee5f3-51ed-4e78-8ebc-6412d4d2033d)
+
+</details>
+
+Nous choisissons le nom de notre nom de domaine NetBios.
+
+<details>
+  <summary>Image</summary>
+
+![69](https://github.com/user-attachments/assets/2a06259a-8028-4e90-aa80-13946e1a6d09)
+
+</details>
+
+Nous gardons les paramètres par défaut pour ici. 
+
+<details>
+  <summary>Image</summary>
+
+![70](https://github.com/user-attachments/assets/97d88d7c-5553-4a60-9b63-a60528352cf8)
+
+</details>
+
+Nous confirmons la review.
+
+<details>
+  <summary>Image</summary>
+
+![71](https://github.com/user-attachments/assets/06a0edaf-705c-4acf-a336-da28cf5c5107)
+
+</details>
+
+Et nous pouvons valider et lancer l'installation. 
+
+<details>
+  <summary>Image</summary>
+
+![72](https://github.com/user-attachments/assets/d151eb17-5e9e-4065-8a83-5f4727ace525)
+
+</details>
+
+Et enfin, nous pouvons vérifier si tout fonctionne en faisant ces deux commandes : ```dcdiag``` (image1) et ```dcdiag /test:DNS``` (image2)
+
+<details>
+  <summary>Image</summary>
+
+![73](https://github.com/user-attachments/assets/64a727be-1d84-4172-8b5a-896ff70e0151)
+
+![73B](https://github.com/user-attachments/assets/0f8c6e0d-00da-4381-9e0d-fd9176e8f940)
+
+</details>
+
+A la fin de l'installation, le pc redémarre et nous pouvons voir que à présent, notre nom d'active directory se trouve sur l'écran de vérouillage de notre serveur. 
+
+<details>
+  <summary>Image</summary>
+
+![74](https://github.com/user-attachments/assets/528fd074-ab2a-4958-b5c5-a1bdfea6202f)
+
+</details>
 
 # Questions
 **1. A quoi correspond l’acronyme “fsmo” dans le cadre de ce cours ? Expliquez brièvement le concept associé.**
