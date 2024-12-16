@@ -25,22 +25,21 @@ Afin de réaliser ce laboratoire, on va devoir vider l'espace de stockage ZFS po
 
 ![image](https://github.com/user-attachments/assets/388f9abe-19bc-4216-9a6c-e10e773e70a5)
 
-# Installation de Windows
+# Création des VMs
 
-## Installation de Windows Server
+## Téléchargement de Windows Server
 
-Avant d'installer Windows sur les machine virtuelles il faut d'abord installer l'OS sur la machine. Pour faire cela, il faut installer un `Windows Server`. 
+Avant d'installer Windows sur les machine virtuelles il faut d'abord télécharger l'OS sur la machine. Pour faire cela, il faut télécharger `Windows Server 2022`. 
 
-1. Pour installer le `Windows Server` il faut se rendre dans `Storage`, `ISO (hyp-stu-341)`, `ISO images` et dans cette page on va devoir cliquer sur `Download from URL`.
+1. Pour télécharger `Windows Server` il faut se rendre dans `Storage`, `ISO (hyp-stu-341)`, `ISO images` et dans cette page on va devoir cliquer sur `Download from URL`.
 
 ![image](https://github.com/user-attachments/assets/a354b17a-3c07-4a93-9932-bb475d68580a)
 
-2. Ici on va devoir installer le `Windows Server de 2022` et on peut faire cela en utilisant ce lien : https://go.microsoft.com/fwlink/p/?LinkID=2195280&clcid=0x409&culture=en-us&country=US ou bien si ce lien ne fonctionne pas, il faut se rendre sur cet autre lien et remplir un formulair : https://info.microsoft.com/ww-landing-windows-server-2022.html
+2. Ici on va devoir installer le `Windows Server de 2022` et on peut faire cela en utilisant ce lien : https://go.microsoft.com/fwlink/p/?LinkID=2195280&clcid=0x409&culture=en-us&country=US ou bien si ce lien ne fonctionne pas, il faut se rendre sur cet autre lien et remplir un formulair. Ensuite, microsoft nous permetra graciseusement de télécharger l'ISO : https://info.microsoft.com/ww-landing-windows-server-2022.html
 
-## Installation de virtio
+## Téléchargement de virtio
 
-Afin de pouvoir attacher du matériel virtuel virtio, installer cet ISO : `https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso` exactement comme à l'étape précédente pour Windows Server de 2022 et donnez lui comme nom `virtio.iso`
-
+Afin de pouvoir attacher du matériel virtuel virtio, il faut télécharger cet ISO : `https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso` exactement comme à l'étape précédente pour Windows Server de 2022 et donnez lui comme nom `virtio.iso` pour le reconnaître facilement.
 
 ## Création de 2 VM avec Windows
 
@@ -60,8 +59,9 @@ Pour ce labo, il va faloir créer 2 VM une qui sera le **serveur **et l'autre qu
 
 5. Refaites exactement les mêmes étapes pour créer la **VM client**, **MAIS** pour l'étape du `Network`, sélectionnez **vmbr1** comme `Bridge`
 
+## Installation de Windows Serveur 2022
 
-
+Pour l'installation de Windows Serveur, ce refere au wiki suivant : 
 
 
 
