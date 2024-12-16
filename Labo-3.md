@@ -94,8 +94,131 @@ Pour l'installation de Windows Serveur, ce refere au wiki suivant : [Installatio
 
 ## Connection Internet
 
+Dans un premier temps, rendons nous dans les paramètres de notre serveur.
 
+<details>
+  <summary>Image</summary>
 
+![18](https://github.com/user-attachments/assets/a53255e0-71d4-4c5f-b3de-33a2b4bf768e)
+
+</details>
+
+Ici, il censé apparaitre les paramètres réseaux de notre machine. Seulement il n'y a rien, cela veut dire que le pilote réseau n'est pas installé.
+
+<details>
+  <summary>Image</summary>
+
+![19](https://github.com/user-attachments/assets/0ba7af92-ed12-4612-b171-cb01672c216c)
+
+</details>
+
+Nous nous rendons donc dans l'explorateur de fichier.
+
+<details>
+  <summary>Image</summary>
+
+![20](https://github.com/user-attachments/assets/0f3b3f2f-8ff9-489d-959f-bc4bc60d634e)
+
+</details>
+
+Nous allons ensuite dans l'iso que nous avons attacher au moment de la création de la VM avec les driver Virtio et nous lancer l'exécutable en x64.
+
+<details>
+  <summary>Image</summary>
+
+![21](https://github.com/user-attachments/assets/3200c2cf-30f1-40a4-9927-e130e875fc94)
+
+</details>
+
+L'interface d'installation se lance. Nous appuyons sur next.
+
+<details>
+  <summary>Image</summary>
+
+![22](https://github.com/user-attachments/assets/f190859a-d462-4003-a323-4f717c9b58de)
+
+</details>
+
+Nous acceptons les conditions et passons à la suite.
+
+<details>
+  <summary>Image</summary>
+
+![23](https://github.com/user-attachments/assets/ca8947fa-52df-419d-9920-cdd4c7e1e7cb)
+
+</details>
+
+Ici, nous avons un détail des drivers qui seront installé. Nous les souhaitons tous, nous passons à la suite.
+
+<details>
+  <summary>Image</summary>
+
+![25](https://github.com/user-attachments/assets/48c1ad0f-a34d-47bb-a12d-05d48a92376d)
+
+</details>
+
+Nous pouvons maintenant lancer l'installation. 
+
+<details>
+  <summary>Image</summary>
+
+![25](https://github.com/user-attachments/assets/32d5ce08-671a-46c7-b982-beeb8fad4041)
+
+</details>
+
+Après quelque minutes, l'installation est fini.
+
+<details>
+  <summary>Image</summary>
+
+![26](https://github.com/user-attachments/assets/805faefb-622a-4ade-b91e-e87ac9049e59)
+
+</details>
+
+Nous pouvons rapidement observé qu'à présent, les paramètres ethenet apparaissent dans le menu. Nous pourrons en profiter pour cliquer dessus et paramètrer le réseau de notre machine.
+
+<details>
+  <summary>Image</summary>
+
+![27](https://github.com/user-attachments/assets/3532d015-aee7-48f0-b407-131bcb389bc1)
+
+</details>
+
+Une fois la fenêtres des adaptateurs réseaux apparu, faites un clique droit et choisier de modifier les propriétés. 
+
+<details>
+  <summary>Image</summary>
+
+![29](https://github.com/user-attachments/assets/249b5eee-38da-4bcc-86c5-aeb2c84a30ea)
+
+</details>
+
+Cherchons ensuite les paramètres ```Internet Protocole Version 4```.
+
+<details>
+  <summary>Image</summary>
+
+![30](https://github.com/user-attachments/assets/aff0ce3a-c4b5-43b1-8b1a-4977554ff589)
+
+</details>
+
+Et ici, nous pourrons règler les paramètres réseaux et DNS. 
+
+<details>
+  <summary>Image</summary>
+
+![31](https://github.com/user-attachments/assets/0c9a6256-ef82-4761-ad25-30d66f93a39b)
+
+</details>
+
+Une fois fait, une fenêtres apparaît. Cliquons sur OUI. Vu que c'est un serveur, on souhaite évidement qu'il soit visible.
+
+<details>
+  <summary>Image</summary>
+
+![33](https://github.com/user-attachments/assets/fb011c05-84a7-460b-9171-428fd0b97bf5)
+
+</details>
 
 
 
