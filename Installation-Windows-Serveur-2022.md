@@ -32,6 +32,8 @@ Nous acceptons ensuite les conditions d'utilisation.
 
 ![5](https://github.com/user-attachments/assets/3783af3e-b579-46a6-964a-b2ef60eff55b)
 
+## Setup installation
+
 Pour les paramètres d'installation, nous choisissons "Custom" étant donné que notre machine n'existe pas encore.
 
 ![6](https://github.com/user-attachments/assets/758fdf5a-61e2-4739-b0d3-2237c9968aa3)
@@ -67,6 +69,8 @@ L'installation sur le disque commence.
 Et une fois terminé, le PC redémarrera par lui-même.
 
 ![15](https://github.com/user-attachments/assets/f742b142-ce83-468d-a8c2-9a945d4eb25c)
+
+## Initiation de la machine
 
 Voilà votre Windows Server installé. Au lancement, il vous demandera de choisir un mot de passe administrateur. Une fois fait, vous arriverez sur l'écran de verrouillage. Pour faire un ```Win+Alt+Del``` sur Proxmox, il vous suffira de faire ceci :
 
