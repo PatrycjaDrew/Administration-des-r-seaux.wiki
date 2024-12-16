@@ -17,13 +17,21 @@ Afin de réaliser ce laboratoire, on va devoir vider l'espace de stockage ZFS po
 
 1. Tout d'abord il faut se rendre dans dans `hyp-stu-341` et puis se rendre dans `Directory`. On va ainsi pouvoir créer un nouvel espace de stockage (de type Directory) sur l'hyperviseur.
 
-![image](https://github.com/user-attachments/assets/dde8e473-c5ea-4d24-bb0c-689d09b9b0ee)
+<details>
+  <summary>Image</summary>
+
+  ![1](https://github.com/user-attachments/assets/0d728418-4bcf-43e1-8dde-da1e98cbb82e)
+
+</details>
 
 2. Il faut ensuite aller dans le `Datacenter` et puis dans `Storage` et y créer un `Directory`.
+<details>
+  <summary>Image</summary>
 
 ![image](https://github.com/user-attachments/assets/45782057-5b7e-423c-88dd-eaa54e284ce9)
-
 ![image](https://github.com/user-attachments/assets/388f9abe-19bc-4216-9a6c-e10e773e70a5)
+
+</details>
 
 # Création des VMs
 
@@ -32,8 +40,12 @@ Afin de réaliser ce laboratoire, on va devoir vider l'espace de stockage ZFS po
 Avant d'installer Windows sur les machine virtuelles il faut d'abord télécharger l'OS sur la machine. Pour faire cela, il faut télécharger `Windows Server 2022`. 
 
 1. Pour télécharger `Windows Server` il faut se rendre dans `Storage`, `ISO (hyp-stu-341)`, `ISO images` et dans cette page on va devoir cliquer sur `Download from URL`.
+<details>
+  <summary>Image</summary>
 
 ![image](https://github.com/user-attachments/assets/a354b17a-3c07-4a93-9932-bb475d68580a)
+
+</details>
 
 2. Ici on va devoir installer le `Windows Server de 2022` et on peut faire cela en utilisant ce lien : https://go.microsoft.com/fwlink/p/?LinkID=2195280&clcid=0x409&culture=en-us&country=US ou bien si ce lien ne fonctionne pas, il faut se rendre sur cet autre lien et remplir un formulair. Ensuite, microsoft nous permetra graciseusement de télécharger l'ISO : https://info.microsoft.com/ww-landing-windows-server-2022.html
 
@@ -48,15 +60,28 @@ Pour ce labo, il va faloir créer 2 VM une qui sera le **serveur **et l'autre qu
 1. Faites un clic droit sur `hyp-stu-341`, puis cliquez sur `create VM` afin de pourvoir créer la première VM qui sera la **VM serveur**
 
 2. Dans `OS`, choisissez l'OS `Windows Server de 2022` que vous avez téléchargé dans l'étape précédente
+<details>
+  <summary>Image</summary>
+
 ![Screenshot_6](https://github.com/user-attachments/assets/52a0183e-f777-4140-8540-a73e32a57931)
 
+</details>
 
 3. Dans `Disks` séléctionnez le stockage `lvm` et faite en sorte de ne pas dépasser `50Go` de disque dur la VM
+<details>
+  <summary>Image</summary>
+
 ![Screenshot_3](https://github.com/user-attachments/assets/76d50427-f7f8-46bd-8b80-f32b59fcca13)
 
+</details>
+
 4. Dans `Network`, sélectionnez **vmbr0** pour le `Bridge`
+<details>
+  <summary>Image</summary>
+
 ![Screenshot_4](https://github.com/user-attachments/assets/fafd44fc-cfbc-41bc-8f27-1d0aa1a46574)
 
+</details>
 5. Refaites exactement les mêmes étapes pour créer la **VM client**, **MAIS** pour l'étape du `Network`, sélectionnez **vmbr1** comme `Bridge`
 
 # Installation de Windows Serveur 2022
