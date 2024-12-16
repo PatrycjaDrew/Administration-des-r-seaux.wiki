@@ -1,4 +1,7 @@
+
+
 ---
+
 **Auteurs :** De Henau Dudley, Drewnowska Patrycja, Detilleux Bruno
 
 **Date de rédaction :** 24/11/2024
@@ -11,11 +14,11 @@
 
 ### Suppression de l'espace de stockage ZFS
 
-Afin de réaliser ce laboratoire, on va devoir vider l'espace de stockage ZFS pour avoir plus d'espace disponible, car l'installation des ISOs prend beaucoup d'espace.
+Afin de réaliser ce laboratoire, il faudra vider l'espace de stockage ZFS pour avoir plus d'espace disponible, car l'installation des ISOs prend beaucoup d'espace.
 
 ### Création d'un nouvel espace de stockage Directory
 
-1. Tout d'abord il faut se rendre dans dans `hyp-stu-341` et puis se rendre dans `Directory`. On va ainsi pouvoir créer un nouvel espace de stockage (de type Directory) sur l'hyperviseur.
+1. Tout d'abord, il faut se rendre dans `hyp-stu-341`, puis dans `Directory`. On pourra ainsi créer un nouvel espace de stockage (de type Directory) sur l'hyperviseur.
 
 <details>
   <summary>Image</summary>
@@ -24,7 +27,7 @@ Afin de réaliser ce laboratoire, on va devoir vider l'espace de stockage ZFS po
 
 </details>
 
-2. Il faut ensuite aller dans le `Datacenter` et puis dans `Storage` et y créer un `Directory`.
+2. Il faut ensuite aller dans le `Datacenter`, puis dans `Storage` pour y créer un `Directory`.
 <details>
   <summary>Image</summary>
 
@@ -37,9 +40,9 @@ Afin de réaliser ce laboratoire, on va devoir vider l'espace de stockage ZFS po
 
 ## Téléchargement de Windows Server
 
-Avant d'installer Windows sur les machine virtuelles il faut d'abord télécharger l'OS sur la machine. Pour faire cela, il faut télécharger `Windows Server 2022`. 
+Avant d'installer Windows sur les machines virtuelles, il faut d'abord télécharger l'OS sur la machine. Pour cela, il faut télécharger `Windows Server 2022`. 
 
-1. Pour télécharger `Windows Server` il faut se rendre dans `Storage`, `ISO (hyp-stu-341)`, `ISO images` et dans cette page on va devoir cliquer sur `Download from URL`.
+1. Pour télécharger `Windows Server`, il faut se rendre dans `Storage`, `ISO (hyp-stu-341)`, `ISO images`. Sur cette page, il faudra cliquer sur `Download from URL`.
 <details>
   <summary>Image</summary>
 
@@ -47,19 +50,19 @@ Avant d'installer Windows sur les machine virtuelles il faut d'abord télécharg
 
 </details>
 
-2. Ici on va devoir installer le `Windows Server de 2022` et on peut faire cela en utilisant ce lien : https://go.microsoft.com/fwlink/p/?LinkID=2195280&clcid=0x409&culture=en-us&country=US ou bien si ce lien ne fonctionne pas, il faut se rendre sur cet autre lien et remplir un formulair. Ensuite, microsoft nous permetra graciseusement de télécharger l'ISO : https://info.microsoft.com/ww-landing-windows-server-2022.html
+2. Installez ensuite le `Windows Server 2022`. Vous pouvez le télécharger via ce lien : https://go.microsoft.com/fwlink/p/?LinkID=2195280&clcid=0x409&culture=en-us&country=US. Si ce lien ne fonctionne pas, rendez-vous sur cet autre lien, remplissez un formulaire, et Microsoft vous permettra gracieusement de télécharger l'ISO : https://info.microsoft.com/ww-landing-windows-server-2022.html
 
 ## Téléchargement de virtio
 
-Afin de pouvoir attacher du matériel virtuel virtio, il faut télécharger cet ISO : `https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso` exactement comme à l'étape précédente pour Windows Server de 2022 et donnez lui comme nom `virtio.iso` pour le reconnaître facilement.
+Afin de pouvoir attacher du matériel virtuel virtio, téléchargez cet ISO : `https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso`, exactement comme à l'étape précédente pour Windows Server 2022, et nommez-le `virtio.iso` pour le reconnaître facilement.
 
 ## Création de 2 VM avec Windows
 
-Pour ce labo, il va faloir créer 2 VM une qui sera le **serveur **et l'autre qui sera le **client**.
+Pour ce labo, il faudra créer 2 VMs : une pour le **serveur** et l'autre pour le **client**.
 
-1. Faites un clic droit sur `hyp-stu-341`, puis cliquez sur `create VM` afin de pourvoir créer la première VM qui sera la **VM serveur**
+1. Faites un clic droit sur `hyp-stu-341`, puis cliquez sur `create VM` afin de créer la première VM, qui sera la **VM serveur**.
 
-2. Dans `OS`, choisissez l'OS `Windows Server de 2022` que vous avez téléchargé dans l'étape précédente
+2. Dans `OS`, choisissez l'OS `Windows Server 2022` que vous avez téléchargé à l'étape précédente.
 <details>
   <summary>Image</summary>
 
@@ -67,7 +70,7 @@ Pour ce labo, il va faloir créer 2 VM une qui sera le **serveur **et l'autre qu
 
 </details>
 
-3. Dans `Disks` séléctionnez le stockage `lvm` et faite en sorte de ne pas dépasser `50Go` de disque dur la VM
+3. Dans `Disks`, sélectionnez le stockage `lvm` et assurez-vous de ne pas dépasser `50 Go` de disque dur pour la VM.
 <details>
   <summary>Image</summary>
 
@@ -75,26 +78,27 @@ Pour ce labo, il va faloir créer 2 VM une qui sera le **serveur **et l'autre qu
 
 </details>
 
-4. Dans `Network`, sélectionnez **vmbr0** pour le `Bridge`
+4. Dans `Network`, sélectionnez **vmbr0** pour le `Bridge`.
 <details>
   <summary>Image</summary>
 
 ![Screenshot_4](https://github.com/user-attachments/assets/fafd44fc-cfbc-41bc-8f27-1d0aa1a46574)
 
 </details>
-5. Refaites exactement les mêmes étapes pour créer la **VM client**, **MAIS** pour l'étape du `Network`, sélectionnez **vmbr1** comme `Bridge`
 
-# Installation de Windows Serveur 2022
+5. Reprenez exactement les mêmes étapes pour créer la **VM client**, **MAIS** pour l'étape du `Network`, sélectionnez **vmbr1** comme `Bridge`.
 
-Pour l'installation de Windows Serveur, ce refere au wiki suivant : [Installation de Windows Server 2022](https://github.com/PatrycjaDrew/Administration-des-r-seaux/wiki/Installation-Windows-Serveur-2022)
+# Installation de Windows Server 2022
 
-*Note : Vous pouvez d'ore et déjà faire la même chose pour la machine windows client que nous utiliserons plus tard dans ce labo.*
+Pour l'installation de Windows Server, référez-vous au wiki suivant : [Installation de Windows Server 2022](https://github.com/PatrycjaDrew/Administration-des-r-seaux/wiki/Installation-Windows-Serveur-2022).
 
-# Setup de base de notre Windows Serveur 2022
+*Note : Vous pouvez déjà effectuer les mêmes étapes pour la machine Windows client que nous utiliserons plus tard dans ce labo.*
 
-## Connection Internet
+# Configuration de base de Windows Server 2022
 
-Dans un premier temps, rendons nous dans les paramètres de notre serveur.
+## Connexion Internet
+
+Dans un premier temps, rendez-vous dans les paramètres de votre serveur.
 
 <details>
   <summary>Image</summary>
@@ -103,7 +107,7 @@ Dans un premier temps, rendons nous dans les paramètres de notre serveur.
 
 </details>
 
-Ici, il censé apparaitre les paramètres réseaux de notre machine. Seulement il n'y a rien, cela veut dire que le pilote réseau n'est pas installé.
+Ici, il devrait apparaître les paramètres réseau de votre machine. Si rien n'apparaît, cela signifie que le pilote réseau n'est pas installé.
 
 <details>
   <summary>Image</summary>
@@ -112,7 +116,7 @@ Ici, il censé apparaitre les paramètres réseaux de notre machine. Seulement i
 
 </details>
 
-Nous nous rendons donc dans l'explorateur de fichier.
+Accédez alors à l'explorateur de fichiers.
 
 <details>
   <summary>Image</summary>
@@ -121,7 +125,7 @@ Nous nous rendons donc dans l'explorateur de fichier.
 
 </details>
 
-Nous allons ensuite dans l'iso que nous avons attacher au moment de la création de la VM avec les driver Virtio et nous lancer l'exécutable en x64.
+Allez dans l'ISO que vous avez attaché lors de la création de la VM avec les drivers Virtio, puis lancez l'exécutable en x64.
 
 <details>
   <summary>Image</summary>
@@ -130,7 +134,7 @@ Nous allons ensuite dans l'iso que nous avons attacher au moment de la création
 
 </details>
 
-L'interface d'installation se lance. Nous appuyons sur next.
+L'interface d'installation se lance. Cliquez sur "Next".
 
 <details>
   <summary>Image</summary>
@@ -139,7 +143,7 @@ L'interface d'installation se lance. Nous appuyons sur next.
 
 </details>
 
-Nous acceptons les conditions et passons à la suite.
+Acceptez les conditions et continuez.
 
 <details>
   <summary>Image</summary>
@@ -148,7 +152,7 @@ Nous acceptons les conditions et passons à la suite.
 
 </details>
 
-Ici, nous avons un détail des drivers qui seront installé. Nous les souhaitons tous, nous passons à la suite.
+Un aperçu des drivers à installer apparaît. Sélectionnez-les tous et passez à l'étape suivante.
 
 <details>
   <summary>Image</summary>
@@ -157,7 +161,7 @@ Ici, nous avons un détail des drivers qui seront installé. Nous les souhaitons
 
 </details>
 
-Nous pouvons maintenant lancer l'installation. 
+Lancez l'installation.
 
 <details>
   <summary>Image</summary>
@@ -166,7 +170,7 @@ Nous pouvons maintenant lancer l'installation.
 
 </details>
 
-Après quelque minutes, l'installation est fini.
+Après quelques minutes, l'installation est terminée.
 
 <details>
   <summary>Image</summary>
@@ -175,7 +179,7 @@ Après quelque minutes, l'installation est fini.
 
 </details>
 
-Nous pouvons rapidement observé qu'à présent, les paramètres ethenet apparaissent dans le menu. Nous pourrons en profiter pour cliquer dessus et paramètrer le réseau de notre machine.
+Les paramètres Ethernet apparaissent désormais dans le menu. Cliquez dessus pour configurer le réseau de votre machine.
 
 <details>
   <summary>Image</summary>
@@ -184,7 +188,7 @@ Nous pouvons rapidement observé qu'à présent, les paramètres ethenet apparai
 
 </details>
 
-Une fois la fenêtres des adaptateurs réseaux apparu, faites un clique droit et choisier de modifier les propriétés. 
+Une fois la fenêtre des adaptateurs réseau ouverte, faites un clic droit et choisissez de modifier les propriétés.
 
 <details>
   <summary>Image</summary>
@@ -193,7 +197,7 @@ Une fois la fenêtres des adaptateurs réseaux apparu, faites un clique droit et
 
 </details>
 
-Cherchons ensuite les paramètres ```Internet Protocole Version 4```.
+Recherchez ensuite les paramètres ```Internet Protocol Version 4```.
 
 <details>
   <summary>Image</summary>
@@ -202,7 +206,7 @@ Cherchons ensuite les paramètres ```Internet Protocole Version 4```.
 
 </details>
 
-Et ici, nous pourrons règler les paramètres réseaux et DNS. 
+Ici, vous pourrez configurer les paramètres réseau et DNS.
 
 <details>
   <summary>Image</summary>
@@ -211,7 +215,7 @@ Et ici, nous pourrons règler les paramètres réseaux et DNS.
 
 </details>
 
-Une fois fait, une fenêtres apparaît. Cliquons sur OUI. Vu que c'est un serveur, on souhaite évidement qu'il soit visible.
+Une fois terminé, une fenêtre apparaît. Cliquez sur "OUI". Étant donné que c'est un serveur, nous souhaitons qu'il soit visible.
 
 <details>
   <summary>Image</summary>
@@ -220,9 +224,9 @@ Une fois fait, une fenêtres apparaît. Cliquons sur OUI. Vu que c'est un serveu
 
 </details>
 
-*Note : Cela ne veut pas dire qu'il à acc!s au Wifi*
+*Note : Cela ne signifie pas que le serveur a accès au Wi-Fi.*
 
-Pour être sur d'avoir un accès à internet, nous allons donc aller dans l'invité de commande.
+Pour vérifier que la connexion Internet fonctionne, ouvrez l'invite de commandes.
 
 <details>
   <summary>Image</summary>
@@ -231,7 +235,7 @@ Pour être sur d'avoir un accès à internet, nous allons donc aller dans l'invi
 
 </details>
 
-Et nous tentons un ping vers Google. 
+Effectuez un ping vers Google.
 
 <details>
   <summary>Image</summary>
@@ -240,7 +244,7 @@ Et nous tentons un ping vers Google.
 
 </details>
 
-Et dans le dashboard, nous pouvons aussi voir l'adresse que l'on viens de configurer pour notre machine.
+Dans le tableau de bord, vous pourrez également voir l'adresse configurée pour votre machine.
 
 <details>
   <summary>Image</summary>
@@ -249,10 +253,12 @@ Et dans le dashboard, nous pouvons aussi voir l'adresse que l'on viens de config
 
 </details>
 
+
+
 ## Paramètres NTP
 
-Tout d'abord, les paramètres NTP (Network Time Protocol) est, comme le nom l'indique, les paramètres lié au temps réglé sur la machine. 
-Nous allons les réglers en commençant par se rendre su le dashboard et cliquer sur les paramètres de fuseau horraires.
+Tout d'abord, les paramètres NTP (Network Time Protocol) sont, comme le nom l'indique, les paramètres liés au temps réglé sur la machine.  
+Nous allons les régler en commençant par nous rendre sur le dashboard et cliquer sur les paramètres de fuseau horaire.
 
 <details>
   <summary>Image</summary>
@@ -261,7 +267,7 @@ Nous allons les réglers en commençant par se rendre su le dashboard et cliquer
 
 </details>
 
-Dans cette fenêtre, nous allons changer le fuseau horraire.
+Dans cette fenêtre, nous allons changer le fuseau horaire.
 
 <details>
   <summary>Image</summary>
@@ -270,7 +276,7 @@ Dans cette fenêtre, nous allons changer le fuseau horraire.
 
 </details>
 
-Nous cliquons ensuite sur la liste dérouante et choisisons le fuseau horraire souhaité.
+Nous cliquons ensuite sur la liste déroulante et choisissons le fuseau horaire souhaité.
 
 <details>
   <summary>Image</summary>
@@ -279,7 +285,7 @@ Nous cliquons ensuite sur la liste dérouante et choisisons le fuseau horraire s
 
 </details>
 
-Il suffira de ensuite valider les paramètres et quitter les paramètres en validant les réglages.
+Il suffira ensuite de valider les paramètres et quitter les réglages en validant.
 
 <details>
   <summary>Image</summary>
@@ -299,7 +305,7 @@ Enfin, sur le dashboard, nous pourrons vérifier que nos paramètres ont bien pr
 
 ## Renommage de notre serveur
 
-Pour renommer notre machine, nous pouvons cliquer sur la partie dédié sur notre dashboard.
+Pour renommer notre machine, nous pouvons cliquer sur la partie dédiée sur notre dashboard.
 
 <details>
   <summary>Image</summary>
@@ -308,7 +314,7 @@ Pour renommer notre machine, nous pouvons cliquer sur la partie dédié sur notr
 
 </details>
 
-Nous pouvons choisir une description mais cela ne sert à rien, il faut aller sur ```change```.
+Nous pouvons choisir une description, mais cela ne sert à rien : il faut aller sur ```change```.
 
 <details>
   <summary>Image</summary>
@@ -317,7 +323,7 @@ Nous pouvons choisir une description mais cela ne sert à rien, il faut aller su
 
 </details>
 
-Nous choisissons un nom et pouvons ensuite cliquer sur ```OK```
+Nous choisissons un nom et pouvons ensuite cliquer sur ```OK```.
 
 <details>
   <summary>Image</summary>
@@ -326,7 +332,7 @@ Nous choisissons un nom et pouvons ensuite cliquer sur ```OK```
 
 </details>
 
-Un message apparait pour nous prevenir que nous devrons redémarrer pour que cela prennent effet. 
+Un message apparaît pour nous prévenir que nous devrons redémarrer pour que cela prenne effet. 
 
 <details>
   <summary>Image</summary>
@@ -344,7 +350,7 @@ Et enfin valider les paramètres.
 
 </details>
 
-Et une fois avoir valider les paramètres. Un message apparait pour demander si nous souhaitons redémarrer maintenant. On peux faire ça. 
+Une fois les paramètres validés, un message apparaît pour demander si nous souhaitons redémarrer maintenant. Nous pouvons le faire. 
 
 <details>
   <summary>Image</summary>
@@ -353,9 +359,9 @@ Et une fois avoir valider les paramètres. Un message apparait pour demander si 
 
 </details>
 
-# Création de notre Domain Contrôle (DC)
+# Création de notre Domain Controller (DC)
 
-Un domain dontroller permet de géer les utilisateurs, les machines, les droits d'accès, d'attribiuer les GPO, etc. C'est un composant clé dans un réseau windows avec active directory. Pour créer notre DC nous allons faire comme ceci : 
+Un Domain Controller permet de gérer les utilisateurs, les machines, les droits d'accès, d'attribuer les GPO, etc. C'est un composant clé dans un réseau Windows avec Active Directory. Pour créer notre DC, nous allons procéder ainsi : 
 
 <details>
   <summary>Image</summary>
@@ -373,7 +379,7 @@ Nous arrivons sur cette fenêtre. Nous pouvons suivre.
 
 </details>
 
-Nous choissons notre type d'installation.
+Nous choisissons notre type d'installation.
 
 <details>
   <summary>Image</summary>
@@ -382,7 +388,7 @@ Nous choissons notre type d'installation.
 
 </details>
 
-Nous choissons notre serveur (le seul) et continuons. 
+Nous choisissons notre serveur (le seul) et continuons. 
 
 <details>
   <summary>Image</summary>
@@ -391,7 +397,7 @@ Nous choissons notre serveur (le seul) et continuons.
 
 </details>
 
-Un message nous préviens que des requirements doivent êrtre installé, nous acceptons.
+Un message nous prévient que des prérequis doivent être installés, nous acceptons.
 
 <details>
   <summary>Image</summary>
@@ -400,7 +406,7 @@ Un message nous préviens que des requirements doivent êrtre installé, nous ac
 
 </details>
 
-Nous choisions les rôles que notre DC doit accomplir. 
+Nous choisissons les rôles que notre DC doit accomplir. 
 
 <details>
   <summary>Image</summary>
@@ -409,7 +415,7 @@ Nous choisions les rôles que notre DC doit accomplir.
 
 </details>
 
-Nous acceptons d'installer active directory. 
+Nous acceptons d'installer Active Directory. 
 
 <details>
   <summary>Image</summary>
@@ -445,7 +451,7 @@ Si l'on souhaite, on peut enregistrer la configuration. Nous pouvons ensuite lan
 
 </details>
 
-Une fois terminé, on peux fermer la fenêtre. 
+Une fois terminé, nous pouvons fermer la fenêtre. 
 
 <details>
   <summary>Image</summary>
@@ -456,7 +462,7 @@ Une fois terminé, on peux fermer la fenêtre.
 
 # Configuration Active Directory (AD)
 
-Nous voulons maitenant configurer notre AD fraichement installé. Pour cela, nous nous rendons dans un premier temps sur notre dashboard. 
+Nous voulons maintenant configurer notre AD fraîchement installé. Pour cela, nous nous rendons dans un premier temps sur notre dashboard. 
 
 <details>
   <summary>Image</summary>
@@ -465,7 +471,7 @@ Nous voulons maitenant configurer notre AD fraichement installé. Pour cela, nou
 
 </details>
 
-Nous souhaitons créer notre foret et nommer notre root domain.
+Nous souhaitons créer notre forêt et nommer notre root domain.
 
 <details>
   <summary>Image</summary>
@@ -474,7 +480,7 @@ Nous souhaitons créer notre foret et nommer notre root domain.
 
 </details>
 
-Nous nous assuront que nos deux options sont bien séléctionné et nous choissisons notre mot de passe pour notre DSRM.
+Nous nous assurons que nos deux options sont bien sélectionnées et nous choisissons notre mot de passe pour notre DSRM.
 
 <details>
   <summary>Image</summary>
@@ -492,7 +498,7 @@ Nous ne souhaitons pas de DNS delegations. Nous passons.
 
 </details>
 
-Nous choisissons le nom de notre nom de domaine NetBios.
+Nous choisissons le nom de notre domaine NetBIOS.
 
 <details>
   <summary>Image</summary>
@@ -501,7 +507,7 @@ Nous choisissons le nom de notre nom de domaine NetBios.
 
 </details>
 
-Nous gardons les paramètres par défaut pour ici. 
+Nous gardons les paramètres par défaut ici. 
 
 <details>
   <summary>Image</summary>
@@ -510,7 +516,7 @@ Nous gardons les paramètres par défaut pour ici.
 
 </details>
 
-Nous confirmons la review.
+Nous confirmons la revue.
 
 <details>
   <summary>Image</summary>
@@ -528,7 +534,7 @@ Et nous pouvons valider et lancer l'installation.
 
 </details>
 
-Et enfin, nous pouvons vérifier si tout fonctionne en faisant ces deux commandes : ```dcdiag``` (image1) et ```dcdiag /test:DNS``` (image2)
+Enfin, nous pouvons vérifier si tout fonctionne en exécutant ces deux commandes : ```dcdiag``` (image1) et ```dcdiag /test:DNS``` (image2).
 
 <details>
   <summary>Image</summary>
@@ -539,7 +545,7 @@ Et enfin, nous pouvons vérifier si tout fonctionne en faisant ces deux commande
 
 </details>
 
-A la fin de l'installation, le pc redémarre et nous pouvons voir que à présent, notre nom d'active directory se trouve sur l'écran de vérouillage de notre serveur. 
+À la fin de l'installation, le PC redémarre et nous pouvons voir qu'à présent, le nom de notre Active Directory se trouve sur l'écran de verrouillage de notre serveur. 
 
 <details>
   <summary>Image</summary>
@@ -548,27 +554,417 @@ A la fin de l'installation, le pc redémarre et nous pouvons voir que à présen
 
 </details>
 
+# Setup de notre ADUC (Active Directory Users and Computers)
+
+Dans l'ADUC, nous pouvons gérer nos machines, nos utilisateurs et organiser nos utilisateurs par groupes. Pour faire cela, nous allons d'abord dans notre dashboard.
+
+<details>
+  <summary>Image</summary>
+
+![75](https://github.com/user-attachments/assets/3b7a9909-b890-4111-a60e-f6e4a6ce400d)
+
+</details>
+
+Cela ouvrira une fenêtre. Nous pouvons faire un clic droit sur ```stu34.lab``` et ajouter une unité organisationnelle (OU).
+
+<details>
+  <summary>Image</summary>
+
+![76](https://github.com/user-attachments/assets/2cd3afb9-15fe-4114-a299-4acd3cd8bfbc)
+
+</details>
+
+Nous devons choisir le nom de notre OU. 
+
+<details>
+  <summary>Image</summary>
+
+![77](https://github.com/user-attachments/assets/c75a80f4-a514-40c6-8f5f-b287998e082a)
+
+</details>
+
+Nous pouvons observer qu'elle a bien été créée. 
+
+<details>
+  <summary>Image</summary>
+
+![78](https://github.com/user-attachments/assets/f9454968-306c-49a8-a0d5-c27790528d60)
+
+</details>
+
+*Note : Je conseille de créer vos deux autres OU, de la même manière que pour les utilisateurs, maintenant. Cela permettra, au moment de la création de vos groupes ou de l'ajout d'un ordinateur, que ceux-ci se créent directement au bon endroit. Vous devez créer Groupes et Ordinateurs.*
+
+Nous pouvons maintenant créer notre utilisateur en faisant un clic droit sur notre OU utilisateurs. 
+
+<details>
+  <summary>Image</summary>
+
+![78](https://github.com/user-attachments/assets/8bd9e530-1277-4805-b64e-a09695833f54)
+
+</details>
+
+Dans cette fenêtre, entrez les informations de votre utilisateur. 
+
+<details>
+  <summary>Image</summary>
+
+![79](https://github.com/user-attachments/assets/e8b3b522-3b51-422b-90d3-c31c618fd350)
+
+</details>
+
+Nous pouvons ensuite régler le mot de passe et les paramètres de sécurité liés à l'authentification, comme il est démontré dans l'image suivante. 
+
+<details>
+  <summary>Image</summary>
+
+![82](https://github.com/user-attachments/assets/d038f613-0186-4a0b-b8e7-65a3fb5a8304)
+
+</details>
+
+Nous pouvons finaliser l'utilisateur. 
+
+<details>
+  <summary>Image</summary>
+
+![81](https://github.com/user-attachments/assets/ba66a91c-5968-4a71-8c71-c4e0340a06d6)
+
+</details>
+
+Nous pouvons à présent créer notre premier groupe. 
+
+<details>
+  <summary>Image</summary>
+
+![83](https://github.com/user-attachments/assets/d64a00f5-e5a7-4e77-8c96-220230a02bd7)
+
+</details>
+
+Nous choisissons notre nom de groupe et les paramètres. 
+
+<details>
+  <summary>Image</summary>
+
+![84](https://github.com/user-attachments/assets/72c7bf31-05a6-492d-9c1c-b13d43c54908)
+
+</details>
+
+Nous pouvons ensuite ajouter notre utilisateur à ce groupe. 
+
+<details>
+  <summary>Image</summary>
+
+![85](https://github.com/user-attachments/assets/46de7bf4-21d0-4499-ae38-59b6625e7903)
+
+</details>
+
+Nous devons spécifier le nom du groupe et le confirmer. 
+
+<details>
+  <summary>Image</summary>
+
+![86](https://github.com/user-attachments/assets/974bdfae-1d95-4316-9fc3-ee427b527b5d)
+
+</details>
+
+Nous pouvons maintenant confirmer. 
+
+<details>
+  <summary>Image</summary>
+
+![87](https://github.com/user-attachments/assets/ede35d2a-9199-4277-aa82-4065ff9f5498)
+
+</details>
+
+Nous pouvons vérifier ainsi que l'utilisateur se trouve bien dans le groupe. 
+
+<details>
+  <summary>Image</summary>
+
+![1002](https://github.com/user-attachments/assets/8ac22267-e839-47e3-b990-6313b31e54c1)
+
+![89](https://github.com/user-attachments/assets/50ebdc12-61ed-4d0a-bd1c-5bbaf228f4a6)
+
+</details>
+
+# Connexion de notre client au serveur
+
+Pour nous connecter au serveur depuis notre client, il faut d'abord installer les pilotes (comme vu plus tôt), lui attribuer les paramètres réseau suivants : 
+
+<details>
+  <summary>Image</summary>
+
+![91](https://github.com/user-attachments/assets/dcd6eeb7-36d0-4c20-a4f8-c384c4d61333)
+
+</details>
+
+Nous allons ensuite renommer notre machine et l'ajouter à notre groupe créé sur notre serveur. 
+
+<details>
+  <summary>Image</summary>
+
+![92](https://github.com/user-attachments/assets/db3abfec-0975-4c50-9398-cca32e89c939)
+
+![93](https://github.com/user-attachments/assets/a137c258-5ac4-46bd-aad4-dd7f6a04c88b)
+
+</details>
+
+C'est ici que nous lions notre machine client au serveur en spécifiant le domaine auquel elle appartient. 
+
+<details>
+  <summary>Image</summary>
+
+![94](https://github.com/user-attachments/assets/77312279-996e-4b0e-bb2c-f315563c65a0)
+
+</details>
+
+Une fenêtre apparaît demandant de spécifier l'utilisateur. 
+
+<details>
+  <summary>Image</summary>
+
+![95](https://github.com/user-attachments/assets/9910774c-9ec3-44cf-8047-e9ef75c82cd9)
+
+</details>
+
+Deux fenêtres apparaissent. L'une disant que la machine a bien été ajoutée au domaine et l'autre qu'il est à présent nécessaire de redémarrer la machine. 
+
+<details>
+  <summary>Image</summary>
+
+![96](https://github.com/user-attachments/assets/6bc404d0-93f3-4f59-9729-af4f78932484)
+
+![97](https://github.com/user-attachments/assets/8df13ff3-4c6b-431c-9bf8-4f5fbf642193)
+
+</details>
+
+Au redémarrage, nous pouvons maintenant nous connecter avec notre utilisateur. 
+
+<details>
+  <summary>Image</summary>
+
+![99](https://github.com/user-attachments/assets/21d01563-e7f0-4644-bc7e-65baac8090b6)
+
+</details>
+
+Et du côté de notre serveur, nous pouvons voir que notre machine client apparaît dans nos ordinateurs. 
+
+<details>
+  <summary>Image</summary>
+
+![101](https://github.com/user-attachments/assets/47d2f3a4-22d7-485e-8f55-b4e62a729ec9)
+
+</details>
+
+Si ce n'est pas le cas, elle se trouve peut-être dans "computers". Il suffit de faire un clic droit sur la machine, de cliquer sur "move", et de choisir le dossier. 
+
+<details>
+  <summary>Image</summary>
+
+![100](https://github.com/user-attachments/assets/574512af-1bbf-452b-a651-5b1d7c9efee6)
+
+</details>
+
+# Création de notre GPO
+
+Depuis le dashboard, nous nous rendons dans les paramètres de GPO. 
+
+<details>
+  <summary>Image</summary>
+
+![103](https://github.com/user-attachments/assets/854347cf-abd7-4400-b0c6-7cb01d125591)
+
+</details>
+
+Ensuite, nous pouvons créer une nouvelle stratégie de groupe. 
+
+<details>
+  <summary>Image</summary>
+
+![105](https://github.com/user-attachments/assets/3517128e-0ac6-4e54-b4ed-820443f74eac)
+
+</details>
+
+Nous choisissons le nom. 
+
+<details>
+  <summary>Image</summary>
+
+![106](https://github.com/user-attachments/assets/86376472-dc55-4920-b2da-6e260da311d5)
+
+</details>
+
+Nous pouvons ensuite éditer les politiques par défaut. 
+
+<details>
+  <summary>Image</summary>
+
+![107](https://github.com/user-attachments/assets/61db4a73-1090-498c-a325-7c8e0a55c13b)
+
+</details>
+
+Cela ouvre une nouvelle fenêtre, nous nous rendons ici : 
+
+<details>
+  <summary>Image</summary>
+
+![108](https://github.com/user-attachments/assets/76cf3dac-532c-432d-ba4a-c724b1a35f2a)
+
+![109](https://github.com/user-attachments/assets/bd29e6a1-d4d0-440a-9ced-6e4c4726c09d)
+
+</details>
+
+Ensuite, nous allons activer les options dans les deux dossiers suivants. (Enabled doit être coché sur les deux)
+
+<details>
+  <summary>Image</summary>
+
+![110](https://github.com/user-attachments/assets/126d3536-a6b6-45cf-8950-fd85dd46cf5b)
+
+![111](https://github.com/user-attachments/assets/a4264fe0-2119-48be-994a-ca4255b5eec3)
+
+</details>
+
+Ensuite, nous allons ajouter les GPO nécessaires pour les mots de passe.
+
+<details>
+  <summary>Image</summary>
+
+![112](https://github.com/user-attachments/assets/0f1d9912-9590-41c3-8b2e-1cd142d3cbe9)
+
+</details>
+
+Et on active le paramètre. 
+
+<details>
+  <summary>Image</summary>
+
+![113](https://github.com/user-attachments/assets/6207cbb6-db9a-4ed2-8145-29824440b25a)
+
+</details>
+
+Nous allons maintenant activer le RDP. 
+
+<details>
+  <summary>Image</summary>
+
+![115](https://github.com/user-attachments/assets/fa53e9a0-1d2c-44ae-aad9-279a7eb2f45b)
+
+![116](https://github.com/user-attachments/assets/8517b0f0-2f02-4a25-a68e-34db3a6c94cc)
+
+</details>
+
+Il faut maintenant lier notre GPO à notre groupe d'utilisateurs. De retour dans la fenêtre Group Policy Management.
+
+<details>
+  <summary>Image</summary>
+
+![117](https://github.com/user-attachments/assets/b7763bfe-1933-4ae5-9cdc-5e42c8a8e444)
+
+</details>
+
+Et lier notre nouveau GPO.
+
+<details>
+  <summary>Image</summary>
+
+![118](https://github.com/user-attachments/assets/2003d7cf-d652-450f-a7bf-33feecb54738)
+
+![119](https://github.com/user-attachments/assets/38353a6a-253d-407c-b1c7-f9574a7078a6)
+
+</details>
+
+Nous pouvons vérifier que notre GPO a été lié au groupe.
+
+<details>
+  <summary>Image</summary>
+
+![120](https://github.com/user-attachments/assets/ecf70e4c-6bc1-46da-a77f-415ef49213ce)
+
+</details>
+
+Nous allons ensuite ajouter notre groupe au Security Filtering. 
+
+<details>
+  <summary>Image</summary>
+
+![121](https://github.com/user-attachments/assets/0bcabc39-30fc-40ec-97ff-25b56bb12e13)
+
+![122](https://github.com/user-attachments/assets/28e7021a-776b-4b61-9ce8-83153197584d)
+
+</details>
+
+Et on va supprimer le reste des utilisateurs. 
+
+<details>
+  <summary>Image</summary>
+
+![123](https://github.com/user-attachments/assets/76267829-506e-4186-bf39-5974fabe1879)
+
+</details>
+
+Et nous confirmons les alertes. 
+
+<details>
+  <summary>Image</summary>
+
+![125](https://github.com/user-attachments/assets/0653a49e-e222-47cd-be96-55d1dd6c74dc)
+
+![126](https://github.com/user-attachments/assets/2ba33d49-94d3-44cf-bbc4-59dfafc19fba)
+
+</details>
+
+Et pour tester notre GPO, j'active le RDP sur mon serveur.
+
+<details>
+  <summary>Image</summary>
+
+![128](https://github.com/user-attachments/assets/bd416a45-19f5-4398-ae3b-c83056829386)
+
+</details>
+
+Pour pouvoir le tester depuis mon client.
+
+<details>
+  <summary>Image</summary>
+
+![129](https://github.com/user-attachments/assets/f5f379e1-99ca-4ccd-994b-aeb7fc8914e5)
+
+![132](https://github.com/user-attachments/assets/ffe92f69-9f8d-418f-8c92-73688db83361)
+
+</details>
+
+Et voilà que ça fonctionne. 
+
+<details>
+  <summary>Image</summary>
+
+![133](https://github.com/user-attachments/assets/0a069fab-0b8c-4617-ba24-cbd629e86949)
+
+</details>
+
+---
+
 # Questions
-**1. A quoi correspond l’acronyme “fsmo” dans le cadre de ce cours ? Expliquez brièvement le concept associé.**
+**1. A quoi correspond l’acronyme “FSMO” dans le cadre de ce cours ? Expliquez brièvement le concept associé.**
 
-FSMO c'est à dire Flexible Single Master Operation, c'est un ensemble de rôles dans l'Active Directory qui sont de la responsabilité d'un contrôleur de domaine.
+FSMO, c'est-à-dire Flexible Single Master Operation, est un ensemble de rôles dans l'Active Directory qui sont de la responsabilité d'un contrôleur de domaine.
 
-Il y a 5 rôles FSMO: 
-1. Maître du schéma : 
+Il y a 5 rôles FSMO : 
+1. Maître du schéma 
 2. Maître d'attribution des noms de domaines
 3. Maître RID
 4. Emulateur PDC
 5. Maître d'infrastructure 
 
-**2. Qu’est-ce qu’une GPO? A quoi ça sert?**
+**2. Qu’est-ce qu’une GPO ? À quoi ça sert ?**
 
-GPO ou Group Policy Object une methode qui permet de gérer et de configurer et de sécuriser un ensemble d'ordinateurs et l'environnement de travail des utilisateurs. Ils permettent de simplifier l'administration d'un réseau car ils permettent de gérer les configurations d'une manière centralisée et sur un grand nombre de machines.
+GPO ou Group Policy Object est une méthode qui permet de gérer, configurer et sécuriser un ensemble d'ordinateurs et l'environnement de travail des utilisateurs. Elles permettent de simplifier l'administration d'un réseau en gérant les configurations de manière centralisée et sur un grand nombre de machines.
 
-Ca sert principalement à la gestion de paramètres de sécurités comme par exemple les mots de passes ou le verouillage de sessions, à l'installation de mises à jour automatiques de logiciels et à l'automatisation de certaines taches 
+Cela sert principalement à la gestion de paramètres de sécurité, comme par exemple les mots de passe ou le verrouillage de sessions, à l'installation de mises à jour automatiques de logiciels, à l'automatisation de certaines tâches, et à limiter les permissions des utilisateurs sur les machines.
 
+**3. Dans les User Groups, quelle est la différence entre un Security Group et un Distribution Group ? Quels sont les scopes possibles d’un Security Group et à quoi correspond chaque scope ?**
 
-**3. Dans les User Groups, quelle est la différence entre un Security Group et un Distribution Group? Quels sont les scopes possible d’un Security Group et à quoi correspond chaque scope?**
+Dans les User Groups, la différence entre un Security Group et un Distribution Group réside dans leur utilisation : un Security Group sert à gérer les permissions et l'accès aux ressources dans Active Directory, tandis qu’un Distribution Group est uniquement destiné à faciliter l'envoi d'e-mails à plusieurs utilisateurs sans intervenir sur les permissions.
 
-
-
+Les scopes possibles d’un Security Group sont Domain Local, Global et Universal. Le scope Domain Local permet d’attribuer des permissions aux ressources d’un domaine spécifique, le scope Global est utilisé pour gérer les utilisateurs et permissions à travers plusieurs domaines, et le scope Universal permet d’appliquer des permissions sur l’ensemble des domaines d’une forêt Active Directory.
 
