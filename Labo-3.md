@@ -59,11 +59,15 @@ Pour ce labo, il va faloir créer 2 VM une qui sera le **serveur **et l'autre qu
 
 5. Refaites exactement les mêmes étapes pour créer la **VM client**, **MAIS** pour l'étape du `Network`, sélectionnez **vmbr1** comme `Bridge`
 
-## Installation de Windows Serveur 2022
+# Installation de Windows Serveur 2022
 
-Pour l'installation de Windows Serveur, ce refere au wiki suivant : 
+Pour l'installation de Windows Serveur, ce refere au wiki suivant : [Installation de Windows Server 2022](https://github.com/PatrycjaDrew/Administration-des-r-seaux/wiki/Installation-Windows-Serveur-2022)
 
+*Note : Vous pouvez d'ore et déjà faire la même chose pour la machine windows client que nous utiliserons plus tard dans ce labo.*
 
+# Setup de base de notre Windows Serveur 2022
+
+## Connection Internet
 
 
 
