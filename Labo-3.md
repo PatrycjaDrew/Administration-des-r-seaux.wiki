@@ -220,6 +220,47 @@ Une fois fait, une fenêtres apparaît. Cliquons sur OUI. Vu que c'est un serveu
 
 </details>
 
+*Note : Cela ne veut pas dire qu'il à acc!s au Wifi*
+
+Pour être sur d'avoir un accès à internet, nous allons donc aller dans l'invité de commande.
+
+<details>
+  <summary>Image</summary>
+
+![34](https://github.com/user-attachments/assets/86578906-0523-42c1-bb8e-eedf3ce37e70)
+
+</details>
+
+Et nous tentons un ping vers Google. 
+
+<details>
+  <summary>Image</summary>
+
+![36](https://github.com/user-attachments/assets/507fd8a3-db58-4877-8167-de8f95553845)
+
+</details>
+
+Et dans le dashboard, nous pouvons aussi voir l'adresse que l'on viens de configurer pour notre machine.
+
+<details>
+  <summary>Image</summary>
+
+![37](https://github.com/user-attachments/assets/70e096fb-3eb3-4b21-86f3-8477a15a8638)
+
+</details>
+
+## Paramètres NTP
+
+Tout d'abord, les paramètres NTP (Network Time Protocol) est, comme le nom l'indique, les paramètres lié au temps réglé sur la machine. 
+Nous allons les réglers en commençant par se rendre su le dashboard et cliquer sur les paramètres de fuseau horraires.
+
+<details>
+  <summary>Image</summary>
+
+![37 Bis](https://github.com/user-attachments/assets/ba6898b3-ac7e-4b07-ad48-8b0f15f468e1)
+
+</details>
+
 
 
 # Questions
