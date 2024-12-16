@@ -353,6 +353,107 @@ Et une fois avoir valider les paramètres. Un message apparait pour demander si 
 
 </details>
 
+# Création de notre Domain Contrôle (DC)
+
+Un domain dontroller permet de géer les utilisateurs, les machines, les droits d'accès, d'attribiuer les GPO, etc. C'est un composant clé dans un réseau windows avec active directory. Pour créer notre DC nous allons faire comme ceci : 
+
+<details>
+  <summary>Image</summary>
+
+![50](https://github.com/user-attachments/assets/553da74a-52e4-43a3-bdc6-ee847cd59c59)
+
+</details>
+
+Nous arrivons sur cette fenêtre. Nous pouvons suivre. 
+
+<details>
+  <summary>Image</summary>
+
+![51](https://github.com/user-attachments/assets/e6cb7a70-5574-4214-b911-e5569ffb9e63)
+
+</details>
+
+Nous choissons notre type d'installation.
+
+<details>
+  <summary>Image</summary>
+
+![52](https://github.com/user-attachments/assets/08653473-83b2-4c70-8a47-c1b492dd7844)
+
+</details>
+
+Nous choissons notre serveur (le seul) et continuons. 
+
+<details>
+  <summary>Image</summary>
+
+![53](https://github.com/user-attachments/assets/f0a233f6-f3a6-42ae-baa8-c996fa5ce331)
+
+</details>
+
+Un message nous préviens que des requirements doivent êrtre installé, nous acceptons.
+
+<details>
+  <summary>Image</summary>
+
+![54](https://github.com/user-attachments/assets/d0983bc5-6cdd-43f9-95e4-34007306bb4a)
+
+</details>
+
+Nous choisions les rôles que notre DC doit accomplir. 
+
+<details>
+  <summary>Image</summary>
+
+![56](https://github.com/user-attachments/assets/82f14315-b5b3-40ce-8cf9-5941aae45c43)
+
+</details>
+
+Nous acceptons d'installer active directory. 
+
+<details>
+  <summary>Image</summary>
+
+![58](https://github.com/user-attachments/assets/3f1dc3b9-de14-4bab-932f-d82aba0669fa)
+
+</details>
+
+Même chose pour le DHCP. 
+
+<details>
+  <summary>Image</summary>
+
+![59](https://github.com/user-attachments/assets/966cc49b-9d95-4aca-b1fa-5ab5893193a3)
+
+</details>
+
+Et de même pour le DNS. 
+
+<details>
+  <summary>Image</summary>
+
+![60](https://github.com/user-attachments/assets/31e96391-7c0a-4b54-a357-2d65eaa669e2)
+
+</details>
+
+Si l'on souhaite, on peut enregistrer la configuration. Nous pouvons ensuite lancer l'installation. 
+
+<details>
+  <summary>Image</summary>
+
+![61](https://github.com/user-attachments/assets/7173579a-d12d-4f87-9a99-199ba1992aa6)
+
+</details>
+
+Une fois terminé, on peux fermer la fenêtre. 
+
+<details>
+  <summary>Image</summary>
+
+![64](https://github.com/user-attachments/assets/d64b1012-152e-451f-ab11-8664be519985)
+
+</details>
+
 
 
 # Questions
