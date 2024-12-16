@@ -261,6 +261,98 @@ Nous allons les réglers en commençant par se rendre su le dashboard et cliquer
 
 </details>
 
+Dans cette fenêtre, nous allons changer le fuseau horraire.
+
+<details>
+  <summary>Image</summary>
+
+![38](https://github.com/user-attachments/assets/b324a814-681c-4eed-9f2f-ab43b5ccdc19)
+
+</details>
+
+Nous cliquons ensuite sur la liste dérouante et choisisons le fuseau horraire souhaité.
+
+<details>
+  <summary>Image</summary>
+
+![39](https://github.com/user-attachments/assets/57ce2584-fdc0-401d-82f9-cc32378a8486)
+
+</details>
+
+Il suffira de ensuite valider les paramètres et quitter les paramètres en validant les réglages.
+
+<details>
+  <summary>Image</summary>
+
+![40](https://github.com/user-attachments/assets/a6b5648c-fac8-4d1b-827e-50fc83415b1e)
+
+</details>
+
+Enfin, sur le dashboard, nous pourrons vérifier que nos paramètres ont bien pris effet.
+
+<details>
+  <summary>Image</summary>
+
+![41](https://github.com/user-attachments/assets/24b2f52a-6325-4e31-84f7-9bfe9eea8ef9)
+
+</details>
+
+## Renommage de notre serveur
+
+Pour renommer notre machine, nous pouvons cliquer sur la partie dédié sur notre dashboard.
+
+<details>
+  <summary>Image</summary>
+
+![41B](https://github.com/user-attachments/assets/10f94c29-cbc4-49e1-8439-c7de39954cf9)
+
+</details>
+
+Nous pouvons choisir une description mais cela ne sert à rien, il faut aller sur ```change```.
+
+<details>
+  <summary>Image</summary>
+
+![42](https://github.com/user-attachments/assets/356c5f17-9a2a-4427-9266-8e616056bcde)
+
+</details>
+
+Nous choisissons un nom et pouvons ensuite cliquer sur ```OK```
+
+<details>
+  <summary>Image</summary>
+
+![43](https://github.com/user-attachments/assets/bac376c9-fd65-4e62-b421-a345c95733be)
+
+</details>
+
+Un message apparait pour nous prevenir que nous devrons redémarrer pour que cela prennent effet. 
+
+<details>
+  <summary>Image</summary>
+
+![44](https://github.com/user-attachments/assets/8b4eda86-69a5-4281-83ce-a033db093388)
+
+</details>
+
+Et enfin valider les paramètres.
+
+<details>
+  <summary>Image</summary>
+
+![45](https://github.com/user-attachments/assets/7c6221d4-1e0f-4e81-aaf5-e727a8c001e6)
+
+</details>
+
+Et une fois avoir valider les paramètres. Un message apparait pour demander si nous souhaitons redémarrer maintenant. On peux faire ça. 
+
+<details>
+  <summary>Image</summary>
+
+![46](https://github.com/user-attachments/assets/e8472338-553f-4699-91e8-826c4951333c)
+
+</details>
+
 
 
 # Questions
