@@ -15,49 +15,73 @@ Dans ce laboratoire, nous verrons les procédures de déploiement d'un serveur d
 Pour ce laboratoire. Le labo 2 avec les deux machines serveurs doivent être terminé et fonctionnel. Sans ça, nous n'aurons rien a monitoré.
 
 <details>
-  <summary><h1> Déploiement LibreNMS </h1></summary>
-<details>
-<summary><h2> Installation et configuration de notre machine Debian </h2></summary>
+<summary><h1> Déploiement LibreNMS </h1></summary>
+   <details>
+   <summary><h2> Installation et configuration de notre machine Debian </h2></summary>
 
-Pour la procédure de création de la VM sur notre proxmox, le tutoriel se trouve ici : [Procédure création VM proxmox](https://github.com/PatrycjaDrew/Administration-des-r-seaux/wiki/Creation-d'une-VM-sur-Proxmox)
+   Pour la procédure de création de la VM sur notre proxmox, le tutoriel se trouve ici : [Procédure création VM proxmox] 
+   (https://github.com/PatrycjaDrew/Administration-des-r-seaux/wiki/Creation-d'une-VM-sur-Proxmox)
 
-Pour ce qui est de la configuration de notre machine Debian, vous pouvez vous rendre ici : [Configuration Debian](https://github.com/PatrycjaDrew/Administration-des-r-seaux/wiki/Configuration-d'une-machine-linux-sur-proxmox)
+   Pour ce qui est de la configuration de notre machine Debian, vous pouvez vous rendre ici : [Configuration Debian] 
+   (https://github.com/PatrycjaDrew/Administration-des-r-seaux/wiki/Configuration-d'une-machine-linux-sur-proxmox)
 
-</details>
+   </details>
 
-<details>
-<summary><h2> Réglages par défauts </h2></summary>
+   <details>
+   <summary><h2> Réglages par défauts </h2></summary>
 
-<details>
-<summary><h3> Repo Debian </h3></summary>
+      <details>
+      <summary><h3> Repo Debian </h3></summary>
 
-Dans un premier temps, il faut vérifier su les repos debian sont installé correctement. Si non, suivre le troubleshouting [décrit ici](https://github.com/PatrycjaDrew/Administration-des-r-seaux/wiki/Labo-1#troubleshooting-d%C3%A9p%C3%B4ts-debian-)
+      Dans un premier temps, il faut vérifier su les repos debian sont installé correctement. Si non, suivre le troubleshouting [décrit ici] 
+      (https://github.com/PatrycjaDrew/Administration-des-r-seaux/wiki/Labo-1#troubleshooting-d%C3%A9p%C3%B4ts-debian-)
 
-</details>
+      </details>
 
-<details>
-<summary><h3> Réglage TimeZone </h3></summary>
+      <details>
+      <summary><h3> Réglage TimeZone </h3></summary>
 
-Dans les futures étapes, nous allons devoir installé PHP. PHP utilise les réglages de notre système pour régler le fuseaux horraire. Pour éviter de devoir les réglers manuellement plus tard. Nous allons directement régler la bonne timezone. 
+      Dans les futures étapes, nous allons devoir installé PHP. PHP utilise les réglages de notre système pour régler le fuseaux horraire. Pour éviter 
+      de devoir les réglers manuellement plus tard. Nous allons directement régler la bonne timezone. 
 
-Pour cela, nous allons utiliser la commande suivante : ```timedatectl set-timezone Europe/Brussels```
+      Pour cela, nous allons utiliser la commande suivante : ```timedatectl set-timezone Europe/Brussels```
 
-![3](https://github.com/user-attachments/assets/03c20df3-f9c5-42f2-b394-489082d1719f)
+      ![3](https://github.com/user-attachments/assets/03c20df3-f9c5-42f2-b394-489082d1719f)
 
-</details>
+      </details>
 
-<details>
-<summary><h3> Installation des paquets requis </h3></summary>
+   </details>
 
-Dans un premier temps, nous allons mettre à jour les paquets installé sur notre machine. Pour cela, nous lancons la commande ```apt update && apt upgrade -y```
+   <details>
+   <summary><h2> Installation des dépendances requises </h2></summary>
 
-![4](https://github.com/user-attachments/assets/4e15581e-2b01-4368-a71b-5ec996c53614)
+   Dans un premier temps, nous allons mettre à jour les paquets installé sur notre machine. Pour cela, nous lancons la commande ```apt update && apt 
+   upgrade -y```
 
+   ![4](https://github.com/user-attachments/assets/4e15581e-2b01-4368-a71b-5ec996c53614)
 
+   Nous allons ensuite installer les paquets nécessaire au bon fonctionnement de libreNMS avec la commande <code>apt install acl apt-transport-https ca- 
+certificates curl fping git graphviz imagemagick lsb-release mariadb-client mariadb-server mtr-tiny nginx-full nmap php-cli php-curl php-fpm php-gd 
+php-gmp php-mbstring php-mysql php-snmp php-xml php-zip python3-dotenv python3-pip python3-pymysql python3-redis python3-setuptools python3-systemd 
+rrdtool snmp snmpd unzip wget whois -y
+</code>
 
-</details>
+   
+   ![5](https://github.com/user-attachments/assets/667e0dc6-4cb5-4265-9226-331ee1776e80)
 
-</details>
+   </details>
+
+   <details>
+   <summary><h2> Installation de LibreNMS </h2></summary>
+
+   Nous allons ici télécharger LibreNMS. Pour cela, nous allons cloner le github de LibreNMS. Nous allons stocker ça dans le dossier OPT à la racine. 
+   
+   ```cd /opt```
+   ```git clone https://github.com/librenms/librenms.git```
+
+   ![6](https://github.com/user-attachments/assets/0989ad5d-fe63-4892-bc4f-735a4de51ccc)
+
+   </details>
 
 </details>
 
@@ -65,14 +89,25 @@ Dans un premier temps, nous allons mettre à jour les paquets installé sur notr
 <summary><h1> Sources </h1></summary>
 Pour la réalisation de notre laboratoires, voici les sources qui nous ont été utiles. 
 
+
 https://shape.host/resources/efficient-network-monitoring-installing-librenms-on-debian-11
+
 https://www.linode.com/docs/guides/installing-librenms/
+
 https://www.howtoforge.com/how-to-install-librenms-monitoring-tool-on-debian-11/
+
 https://www.howtoforge.com/how-to-install-librenms-on-debian-11/
+
 https://www.youtube.com/watch?v=NYN1S73ST5M
+
 https://www.tecmint.com/install-librenms-debian/
+
 https://community.librenms.org/t/looking-for-instructions-to-upgrade-debian-11-bullseye-os-and-librenms-v22-9-0-3-to-current-stable-version/23590
+
 https://docs.librenms.org/Support/Example-Hardware-Setup/
+
 https://docs.librenms.org/Installation/Installation-Debian-10-Nginx/
+
 https://docs.librenms.org/Installation/Install-LibreNMS/
+
 </details>
