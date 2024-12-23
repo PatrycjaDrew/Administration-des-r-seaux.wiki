@@ -28,22 +28,51 @@ Pour ce qui est de la configuration de notre machine Debian, vous pouvez vous re
 <details>
 <summary><h2> Réglages par défauts </h2></summary>
 
-Dans un premier temps, il va faloir mettre à jour nos paquets. Cependant, en nous rendant dans notre liste de repo présent sur la machine, celle-ci est anormalement vide.
-*Note : la list des paquets se trouve dans le répertoire suivant ```/etc/apt/sources.list```*
+<details>
+<summary><h3> Repo Debian </h3></summary>
 
-![1](https://github.com/user-attachments/assets/82ba0b97-8e0e-4435-b9fb-e20fa14850d7)
+Dans un premier temps, il faut vérifier su les repos debian sont installé correctement. Si non, suivre le troubleshouting [décrit ici](https://github.com/PatrycjaDrew/Administration-des-r-seaux/wiki/Labo-1#troubleshooting-d%C3%A9p%C3%B4ts-debian-)
 
-Seul le cdrom virtuel connecté à notre machine est visible. Nous en avons pas besoin. Nous le supprimons et rajoutons la liste des repos générique de ubuntu. 
-<code>
-deb http://deb.debian.org/debian bookworm main contrib non-free
-deb http://security.debian.org/debian-security bookworm-security main contrib non-free
-deb http://deb.debian.org/debian bookworm-updates main contrib non-free
-</code>
+</details>
 
-![2](https://github.com/user-attachments/assets/08fca422-b9ec-427a-aefe-7e4765fde49c)
+<details>
+<summary><h3> Réglage TimeZone </h3></summary>
+
+Dans les futures étapes, nous allons devoir installé PHP. PHP utilise les réglages de notre système pour régler le fuseaux horraire. Pour éviter de devoir les réglers manuellement plus tard. Nous allons directement régler la bonne timezone. 
+
+Pour cela, nous allons utiliser la commande suivante : ```timedatectl set-timezone Europe/Brussels```
+
+![3](https://github.com/user-attachments/assets/03c20df3-f9c5-42f2-b394-489082d1719f)
+
+</details>
+
+<details>
+<summary><h3> Installation des paquets requis </h3></summary>
+
+Dans un premier temps, nous allons mettre à jour les paquets installé sur notre machine. Pour cela, nous lancons la commande ```apt update && apt upgrade -y```
+
+![4](https://github.com/user-attachments/assets/4e15581e-2b01-4368-a71b-5ec996c53614)
+
+
 
 </details>
 
 </details>
 
-##
+</details>
+
+<details>
+<summary><h1> Sources </h1></summary>
+Pour la réalisation de notre laboratoires, voici les sources qui nous ont été utiles. 
+
+https://shape.host/resources/efficient-network-monitoring-installing-librenms-on-debian-11
+https://www.linode.com/docs/guides/installing-librenms/
+https://www.howtoforge.com/how-to-install-librenms-monitoring-tool-on-debian-11/
+https://www.howtoforge.com/how-to-install-librenms-on-debian-11/
+https://www.youtube.com/watch?v=NYN1S73ST5M
+https://www.tecmint.com/install-librenms-debian/
+https://community.librenms.org/t/looking-for-instructions-to-upgrade-debian-11-bullseye-os-and-librenms-v22-9-0-3-to-current-stable-version/23590
+https://docs.librenms.org/Support/Example-Hardware-Setup/
+https://docs.librenms.org/Installation/Installation-Debian-10-Nginx/
+https://docs.librenms.org/Installation/Install-LibreNMS/
+</details>
