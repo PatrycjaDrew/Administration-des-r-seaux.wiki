@@ -333,4 +333,4 @@ https://docs.librenms.org/Installation/Install-LibreNMS/
 
 </details>
 
-# Synthèse des concepts liés à SNMP : [[Voir ici](https://github.com/PatrycjaDrew/Administration-des-r-seaux/wiki/Synth%C3%A8se-de-certains-concepts-SNMP)](https://github.com/PatrycjaDrew/Administration-des-r-seaux/wiki/Synth%C3%A8se-de-certains-concepts-SNMP)
+## Synthèse des concepts liés à SNMP : [Voir ici](https://github.com/PatrycjaDrew/Administration-des-r-seaux/wiki/Synth%C3%A8se-de-certains-concepts-SNMP)
