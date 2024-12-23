@@ -14,7 +14,8 @@ Un objet `scalaire` correspond à une seule valeur comme la température du CPU 
 
 ## Qu'est ce qu'un OID ?
 Un `OID` (Object Identifier) est un identifiant unique qui permet de localiser un objet précis dans la MIB. Cet identifiant est composé de plusieurs nombres séparés par des points formant ainsi un chemin unique dans la hiérarchie de la base de données MIB.  
-Chacun des nombres composant un OID représente un niveau dans la hiérarchie, qui définit donc une catégorie.
+Chacun des nombres composant un OID représente un niveau dans la hiérarchie, qui définit donc une catégorie.  
+> Exemple d'un OID : `1.3.6.1.2.1.1.1`
   
 Le rôle d'un `OID` est de permettre l'identification d'une variable spécifique d'un appareil compatible SNMP.  
 Les gestionnaires SNMP (exemple LibreNMS) interrogent ces OID afin de récupérer des informations sur des périphériques d'un appareil et de pouvoir effectuer des actions dessus.  
@@ -47,3 +48,27 @@ Les principales améliorations de SNMPv3 par rapport aux autres versions sont :
 SNMPv3 est la version recommandée actuellement car elle est bien meilleure au niveau sécurité par rapport aux versions précédentes.
 
 ## Qu'est ce que les SNMP Traps ?
+Les `Traps` SNMP sont des notifications envoyées de manière asynchrone par des périphériques réseau (routeur, switch, serveurs,...) à un gestionnaire SNMP (un serveur comme LibreNMS par exemple). Ces messages sont envoyés lorsqu'un évènement spécifique "critique" survient (surutilisation du CPU ou de la mémoire, interface saturée,...).  
+Contrairement aux autres requêtes SNMP qui sont générées par le serveur SNMP à destination des périphériques, ce sont les périphériques qui génère une requête contenant un message important.  
+
+En ce qui concerne les types de `trap` SNMP il en existe 2 : 
+  - `Traps génériques` : Il s'agit de traps bien prédéfinies dans le cadre d'SNMP. Elles couvrent des événements courants tels que le redémarrage d'un dispositif (`cold start`, `warm start`), la déconnexion ou la reconnexion d'une interface (`link down`, `link up`), ou encore une tentative d'authentification échouée.
+  - `Traps spécifiques à l'entreprise` : Ce sont des notifications définies par les fabricants afin de signaler des évènements propres à leurs dispositifs.  
+  
+De manière générale avec les notifications de ce type cela permet une surveillance `proactive`, une `efficacité` réseau et une certaines `personnalisation`.
+
+## Bibliographie
+https://www.dpstele.com/blog/understand-master-snmp-mib-oid.php  
+https://www.paessler.com/it-explained/snmp-mibs-and-oids-an-overview  
+https://kgrall.wordpress.com/2017/12/14/supervision-reseau-librenms/  
+https://bestmonitoringtools.com/what-is-snmp-protocol-learn-step-by-step-manager-agent-mib-oid/  
+https://blog.domotz.com/product-bytes/snmp-community-strings/  
+https://www.blackhillsinfosec.com/snmp-strings-attached/  
+https://www.rapid7.com/blog/post/2016/01/27/simple-network-management-protocol-snmp-best-practices/  
+https://www.cisco.com/c/en/us/support/docs/ip/simple-network-management-protocol-snmp/7282-12.html  
+https://en.wikipedia.org/wiki/Simple_Network_Management_Protocol  
+https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/configuration/xe-3se/5700/snmp-xe-3se-5700-book/nm-snmp-snmpv3.pdf  
+https://www.netreo.com/blog/snmp-traps-definition-types-examples-best-practices/  
+https://www.dpstele.com/snmp/trap-basics.php  
+https://docs.opennms.com/horizon/30/operation/events/sources/snmp-traps.html  
+https://www.ninjaone.com/it-hub/it-service-management/what-is-an-snmp-trap/  
