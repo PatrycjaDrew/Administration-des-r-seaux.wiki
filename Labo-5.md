@@ -83,6 +83,40 @@ rrdtool snmp snmpd unzip wget whois -y
 
    </details>
 
+   <details>
+   <summary><h2> User dédié LibreNMS et permissions</h2></summary>
+
+   Pour des questions de sécurité et de praticité. Tous les users ne devrait pas avoir accès à LibreNMS. Aussi, ce n'est pas un userroot qui devrait tourner le programme. Nous allons donc dréer un user dédié. Nous allos créer LibreNMS et lui donner un acces total au dossier LibreNMS. 
+
+   <code>useradd librenms -d /opt/librenms -M -r -s "$(which bash)"</code>
+
+   ![7](https://github.com/user-attachments/assets/ce933407-7197-46f4-9fcc-ce5c1f31cb49) 
+
+   Et nous lui donnons la propriété et les droits sur l'entièrté du dossier : 
+
+   <code>chown -R librenms:librenms /opt/librenms
+chmod 771 /opt/librenms
+setfacl -d -m g::rwx /opt/librenms/rrd /opt/librenms/logs /opt/librenms/bootstrap/cache/ /opt/librenms/storage/
+setfacl -R -m g::rwx /opt/librenms/rrd /opt/librenms/logs /opt/librenms/bootstrap/cache/ /opt/librenms/storage/
+</code>
+
+   </details>
+
+   <details>
+   <summary><h2>Réglages Dépendance</h2></summary>
+   Ici, nous allons régler toutes nos dépendances nécessaire au bon fonctionnement de libreNMS. 
+
+      <details>
+      <summary><h3> MariaDB </h3></summary>
+
+      Nous allons créer les différents user et table nécessaire à LibreNMS. 
+
+      Tout d'
+
+      </details>
+   
+   </details>
+
 </details>
 
 <details>
@@ -112,4 +146,4 @@ https://docs.librenms.org/Installation/Install-LibreNMS/
 
 </details>
 
-## Synthèse des concepts liés SNMP : [Voir ici](https://github.com/PatrycjaDrew/Administration-des-r-seaux/wiki/Synth%C3%A8se-de-certains-concepts-SNMP)
+# Synthèse des concepts liés SNMP : [Voir ici](https://github.com/PatrycjaDrew/Administration-des-r-seaux/wiki/Synth%C3%A8se-de-certains-concepts-SNMP)
