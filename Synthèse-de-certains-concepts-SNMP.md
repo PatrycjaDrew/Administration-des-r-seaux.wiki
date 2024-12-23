@@ -36,6 +36,14 @@ Globalement ce système fonctionne sur le principe d'utilisateurs et de mots de 
 
 
 ## Quelles sont les apports de SNMPv3 ?
-
+Les principales améliorations de SNMPv3 par rapport aux autres versions sont :  
+  - L'`Authentification` (dont on vient de parler ci-dessus).
+  - Le `Chiffrement` (mentionné au dessus également).
+  - L'`Intégrité` des messages : permet une vérification du contenu du message afin de s'assurer qu'il n'a pas été altéré durant le transfert.
+  - Un `Modèle de Sécurité basé sur l'Utilisateur` (`USM`) : cela permet une gestion fine des droits d'accès basés sur des utilisateurs spécifiques.
+  - Une `Administration à Distance` des périphériques réseau.
+  - Une Compatibilité avec les versions antérieures.
+  
+SNMPv3 est la version recommandée actuellement car elle est bien meilleure au niveau sécurité par rapport aux versions précédentes.
 
 ## Qu'est ce que les SNMP Traps ?
