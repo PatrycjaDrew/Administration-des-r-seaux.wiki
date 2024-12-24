@@ -57,18 +57,46 @@ En ce qui concerne les types de `trap` SNMP il en existe 2 :
   
 De manière générale avec les notifications de ce type cela permet une surveillance `proactive`, une `efficacité` réseau et une certaines `personnalisation`.
 
+## Wireshark sur notre infrastructure
+Pour donner un exemple des différentes requêtes effectuées par le Serveur LibreNMS mis en place sur notre infra nous allons vous détaillé quelques points important à notifier sur base de traces `Wireshark`.
+
+### Première étape
+Comme dit précédemment, le serveur de Gestion SNMP va effectuer des requêtes à intervalle régulier auprès des différents appareils à monitorer dans l'infrastructure. Pour se faire il va commencer par faire des requêtes **ICMP** (appelé plus communément `Ping` dans le jargon informatique) sur le port `161` afin de s'assurer de la bonne connectivité avec nos 2 Hyperviseurs qu'il surveille.  
+
+<img width="704" alt="image" src="https://github.com/user-attachments/assets/4532671e-a0e8-4518-8ff0-4d83767f224c" />  
+  
+> Dans l'exemple ci-dessus nous avons :  
+>  - `192.168.2.14` : c'est l'adresse IP de notre serveur LibreNMS
+>  - `172.16.0.34` : c'est l'adresse IP de notre 1er Hyperviseur  
+  
+### Deuxième étape
+Une fois cela fait, notre serveur peut alors entamer des requêtes **SNMP** afin de collecter les informations souhaitées tel que l'utilisation de la mémoire et du CPU etc.  
+Pour se faire il va effectuer diverses requêtes tel que les suivantes : 
+  - `get-request` : Ce type de requête est envoyée par le serveur **LibreNMS** à destination d'un ou plusieurs périphériques bien précis en interrogeant l'hyperviseur avec un message contenant l'OID du ou des périphériques concernés. Ce sont des requêtes faites pour des objets `Scalaire` se trouvant dans notre **MIB**. Ce qui signifie que ce type de requête peut mentionner plusieurs **OID** mais ceux-ci ne font pas partie de la même famille (ex: CPU, Temps d'utilisation, RAM,...).
+  - `get-response` : Ce type de requête est la réponse de l'hyperviseur à la requête du serveur LibreNMS.
+  -  `getBulkRequest` : Ce type de requête généré par le serveur de **Gestion SNMP** sert à récupéré des informations sur plusieurs périphériques en une seule requête. Ce type de requête est généralement fait pour des objets `Tabulaire` de notre **MIB**. Ce qui signifie qu'il mentionne une famille de périphérique en mentionnant un **OID parent** qui désigne une table contenant les **OIDs** de plusieurs périphériques de même famille (**ex:** plusieurs interfaces réseaux ont un **OID différent** mais font parties de la **même famille** et donc font partie d'un **tableau** dans la **MIB**).
+
+<img width="1035" alt="image" src="https://github.com/user-attachments/assets/5075d7c0-c964-426e-8aea-7efaf7ed4a25" />  
+  
+> On peut remarquer ici chacun des OID mentionné.  
+> Exemple : `1.3.6.1.2.1.6.5.0` qui est le premier OID demandé dans la première requête sur l'image.  
+  
+### Pour terminer
+Le serveur **LibreNMS** va effectuer ces requêtes à intervalles réguliers et lorsqu'une valeur reçue est anormale ou bien qu'un périphérique envoie une requête SNMP Traps alors le serveur entreprends des mesures et des actions pour palier au problème.  
+Ces actions peuvent être définies manuellement (actions personnalisée face à un évènement bien spécifique) ou bien cela peut-être des actions par défaut déjà définies dans la configuration du **Serveur**.
+
 ## Bibliographie
-https://www.dpstele.com/blog/understand-master-snmp-mib-oid.php  
-https://www.paessler.com/it-explained/snmp-mibs-and-oids-an-overview  
-https://kgrall.wordpress.com/2017/12/14/supervision-reseau-librenms/  
-https://bestmonitoringtools.com/what-is-snmp-protocol-learn-step-by-step-manager-agent-mib-oid/  
-https://blog.domotz.com/product-bytes/snmp-community-strings/  
-https://www.blackhillsinfosec.com/snmp-strings-attached/  
-https://www.rapid7.com/blog/post/2016/01/27/simple-network-management-protocol-snmp-best-practices/  
-https://www.cisco.com/c/en/us/support/docs/ip/simple-network-management-protocol-snmp/7282-12.html  
-https://en.wikipedia.org/wiki/Simple_Network_Management_Protocol  
-https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/configuration/xe-3se/5700/snmp-xe-3se-5700-book/nm-snmp-snmpv3.pdf  
-https://www.netreo.com/blog/snmp-traps-definition-types-examples-best-practices/  
-https://www.dpstele.com/snmp/trap-basics.php  
-https://docs.opennms.com/horizon/30/operation/events/sources/snmp-traps.html  
-https://www.ninjaone.com/it-hub/it-service-management/what-is-an-snmp-trap/  
+- https://www.dpstele.com/blog/understand-master-snmp-mib-oid.php  
+- https://www.paessler.com/it-explained/snmp-mibs-and-oids-an-overview  
+- https://kgrall.wordpress.com/2017/12/14/supervision-reseau-librenms/  
+- https://bestmonitoringtools.com/what-is-snmp-protocol-learn-step-by-step-manager-agent-mib-oid/  
+- https://blog.domotz.com/product-bytes/snmp-community-strings/  
+- https://www.blackhillsinfosec.com/snmp-strings-attached/  
+- https://www.rapid7.com/blog/post/2016/01/27/simple-network-management-protocol-snmp-best-practices/  
+- https://www.cisco.com/c/en/us/support/docs/ip/simple-network-management-protocol-snmp/7282-12.html  
+- https://en.wikipedia.org/wiki/Simple_Network_Management_Protocol  
+- https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/configuration/xe-3se/5700/snmp-xe-3se-5700-book/nm-snmp-snmpv3.pdf  
+- https://www.netreo.com/blog/snmp-traps-definition-types-examples-best-practices/  
+- https://www.dpstele.com/snmp/trap-basics.php  
+- https://docs.opennms.com/horizon/30/operation/events/sources/snmp-traps.html  
+- https://www.ninjaone.com/it-hub/it-service-management/what-is-an-snmp-trap/  
