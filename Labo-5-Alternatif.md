@@ -13,7 +13,7 @@ Dans ce laboratoire, nous verrons les procédures de déploiement d'un serveur d
 
 # Prérequis
 
-Pour ce laboratoire, le labo 2 avec les deux machines serveurs doit être terminé et fonctionnel. Sans cela, nous n'aurons rien à monitorer.
+Pour ce laboratoire, le labo 1 doit être fini afin d'avoir un hyperviseur à monitoré.
 
 <details>
 <summary><h1> Déploiement LibreNMS </h1></summary>
