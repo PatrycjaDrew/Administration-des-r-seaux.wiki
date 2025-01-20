@@ -69,7 +69,7 @@ Tu veux savoir comment transférer ce rôle en cas de panne ? 😊
 
 
 
-changer RID et PDC : 
+# Changer RID et PDC : 
 
 
 <img width="1139" alt="image" src="https://github.com/user-attachments/assets/c2820adb-8830-40cb-85ec-86bca9bebab6" />
