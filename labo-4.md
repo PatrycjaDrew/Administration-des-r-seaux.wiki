@@ -91,3 +91,32 @@ ip
 <img width="1139" alt="image" src="https://github.com/user-attachments/assets/1af02951-e9b6-4bb4-8c5a-2f4009bca86d" />
 
 
+
+
+
+
+1. RID Master (Relative ID Master)
+Le RID Master est un des cinq rôles FSMO (Flexible Single Master Operation) dans un domaine Active Directory (AD). Il est responsable de l'attribution des RID (Relative Identifiers) aux contrôleurs de domaine (DC).
+Chaque objet dans AD a un SID (Security Identifier) unique, composé de :
+
+L'ID du domaine
+Un RID unique (attribué par le RID Master)
+📌 Rôle du RID Master :
+
+Il s'assure que chaque DC reçoit un pool de RID pour générer des SID uniques.
+Un seul DC dans un domaine Active Directory peut être le RID Master.
+2. PDC (Primary Domain Controller) Emulator
+Le PDC Emulator est un autre rôle FSMO critique, qui assure la compatibilité avec les anciens systèmes et gère des fonctions sensibles au temps.
+
+📌 Rôle du PDC Emulator :
+
+Gère les mises à jour des mots de passe : Si un utilisateur change son mot de passe, c’est le PDC qui le gère immédiatement.
+Synchronisation de l'heure : Il est la source de temps principale pour tous les contrôleurs du domaine.
+Compatibilité NT4.0 : Pour les anciens clients Windows NT, il se comporte comme un PDC traditionnel.
+Gestion des verrous sur les comptes : Il applique les stratégies de verrouillage de compte en cas de tentatives de connexion échouées.
+👉 Résumé :
+
+RID Master : Gère l'attribution des identifiants uniques pour les objets AD.
+PDC Emulator : Gère la synchronisation des mots de passe, l'heure et la compatibilité avec les anciens systèmes.
+Ces deux rôles sont essentiels pour le bon fonctionnement d'un domaine Active Directory.
+
