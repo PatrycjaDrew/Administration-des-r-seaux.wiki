@@ -81,3 +81,13 @@ Tu veux savoir comment transférer ce rôle en cas de panne ? 😊
 
 <img width="1139" alt="image" src="https://github.com/user-attachments/assets/8a061886-d710-4a1d-93e4-6ee022cedcd8" />
 
+
+
+
+
+
+ip 
+
+<img width="1139" alt="image" src="https://github.com/user-attachments/assets/1af02951-e9b6-4bb4-8c5a-2f4009bca86d" />
+
+
